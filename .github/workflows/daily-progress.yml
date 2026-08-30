@@ -1,0 +1,44 @@
+name: Daily Progress Dashboard
+
+on:
+  schedule:
+    # Run daily at 8:00 AM
+    - cron: '0 8 * * *'
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # Full history for commit counting
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Generate dashboard
+        run: |
+          cd "${{ github.workspace }}"
+          python3 scripts/progress_tracker.py --dashboard
+
+      - name: Commit and push dashboard
+        run: |
+          git config user.name "Study Bot"
+          git config user.email "study@local.dev"
+          
+          if git diff --quiet PROGRESS.md; then
+            echo "No changes to dashboard"
+          else
+            git add PROGRESS.md
+            git commit -m "🤖 Auto-update progress dashboard [$(date +'%Y-%m-%d')]"
+            git push
+          fi

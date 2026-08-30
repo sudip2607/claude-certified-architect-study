@@ -1,0 +1,85 @@
+{
+  "exam_name": "mock-1-50q",
+  "total_questions": 50,
+  "time_limit_minutes": 90,
+  "questions": [
+    {
+      "question_number": 1,
+      "domain": "01",
+      "type": "single-select",
+      "question": "You're building an agent that retrieves customer data and processes refunds. The model returns with stop_reason: 'tool_use'. What should your agent do next?",
+      "scenario": "Your agent has called the Claude API. The response includes content blocks with type 'tool_use'.",
+      "options": {
+        "A": "Parse the model's natural language response to determine which tool was called",
+        "B": "Execute the requested tool(s) and append the results to the message context",
+        "C": "Return the model's response directly to the user because stop_reason indicates it's ready",
+        "D": "Check if the tool name is in an approved list before executing"
+      },
+      "correct_answer": "B",
+      "explanation": "When stop_reason is 'tool_use', the agentic loop must execute the tool and append results to context. This is Step 3-4 of the agentic loop. Parsing prose (A) is unreliable. (C) is wrong because tool_use means work remains. (D) confuses validation with control flow.",
+      "reference": "Week 1 - Agentic Loop Fundamentals"
+    },
+    {
+      "question_number": 2,
+      "domain": "01",
+      "type": "single-select",
+      "question": "A subagent is tasked with researching customer refund policies. The parent agent has already found the customer's order details. How should the coordinator pass this information?",
+      "scenario": "Coordinator agent has customer info. Now delegating to a policy-research subagent.",
+      "options": {
+        "A": "The subagent automatically inherits all parent context through the API",
+        "B": "Explicitly include relevant parent findings in the subagent task prompt",
+        "C": "Store findings in a shared database; subagent queries it",
+        "D": "Subagent should independently look up the customer again"
+      },
+      "correct_answer": "B",
+      "explanation": "Subagents do NOT automatically inherit parent context. Explicit context passing is required. (A) is false by design. (C) adds complexity; direct passing is simpler. (D) wastes API calls.",
+      "reference": "Week 2 - Multi-Agent Systems & Delegation"
+    },
+    {
+      "question_number": 3,
+      "domain": "04",
+      "type": "single-select",
+      "question": "You're designing MCP tools for a support agent. A tool description is vague: 'Process customer request'. Why is this problematic?",
+      "options": {
+        "A": "The model won't understand it's a tool",
+        "B": "Clear descriptions are the primary driver of reliable tool selection. Vague descriptions cause misrouting.",
+        "C": "Tool names don't matter; prompts will guide selection",
+        "D": "It will increase API latency"
+      },
+      "correct_answer": "B",
+      "explanation": "Tool descriptions directly impact whether the model selects the right tool. Vague descriptions lead to wrong tool choices. This is the highest-leverage improvement before adding complex routing logic.",
+      "reference": "Week 3 - Tool Design & MCP Integration"
+    },
+    {
+      "question_number": 4,
+      "domain": "03",
+      "type": "multiple-select",
+      "question": "You're extracting structured data from documents. When does JSON Schema provide sufficient validation?",
+      "scenario": "Building a document extraction pipeline with JSON Schema enforcement.",
+      "options": {
+        "A": "JSON Schema validates syntax and field types (e.g., string vs number)",
+        "B": "JSON Schema guarantees the extracted values are semantically correct",
+        "C": "Semantic validation (is the value actually accurate?) happens separately",
+        "D": "JSON Schema alone is sufficient for all validation needs"
+      },
+      "correct_answers": ["A", "C"],
+      "explanation": "(A) and (C) are correct. Schema prevents syntax errors but not semantic ones. A schema might accept any string for 'invoice_total', but that string could be wrong. (B) and (D) are false.",
+      "reference": "Week 6 - Prompt Engineering & Structured Output"
+    },
+    {
+      "question_number": 5,
+      "domain": "02",
+      "type": "single-select",
+      "question": "A team convention states: 'All API endpoints must follow /api/v1/resource/:id pattern.' Where should this rule be enforced?",
+      "options": {
+        "A": "In the model's system prompt via Claude Code",
+        "B": "In a path-glob rule in `.claude/rules/` with pattern `src/api/**`",
+        "C": "By asking Claude in every request to follow the pattern",
+        "D": "In verbal team documentation"
+      },
+      "correct_answer": "B",
+      "explanation": "Path-glob rules in `.claude/rules/` enforce conventions for matching files automatically and consistently. (A) is context-polluting. (C) is inefficient. (D) isn't machine-enforced.",
+      "reference": "Week 4 - Claude Code Configuration"
+    }
+  ]
+}
