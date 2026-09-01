@@ -328,10 +328,10 @@ The `tool_choice` parameter controls how aggressive tool use is:
 
 ### `tool_choice: "auto"` (Default)
 - Model can respond with text OR call a tool
-- Used for general reasoning
-- Not recommended for agents (unreliable forward progress)
+- Default for general-purpose agents when an action is not guaranteed
+- Allows the model to ask a clarifying question instead of inventing tool parameters
 
-**When to use:** General reasoning, not in agentic loops
+**When to use:** Any turn where plain text may be the appropriate next step.
 
 ```python
 response = client.messages.create(
@@ -342,10 +342,10 @@ response = client.messages.create(
 
 ### `tool_choice: "any"`
 - Model MUST call some tool (not text response)
-- Forces deterministic forward progress
-- **Recommended for agents**
+- The model may choose which available tool to call
+- Use only when the turn structurally requires an action
 
-**When to use:** Agentic loops where you need guaranteed tool use
+**When to use:** A pipeline step that must perform a lookup but needs to choose the correct lookup tool.
 
 ```python
 response = client.messages.create(
@@ -354,11 +354,11 @@ response = client.messages.create(
 )
 ```
 
-### `tool_choice: "tool_name"` (Forced)
+### Named `tool_choice` (Forced)
 - Model MUST call specific tool
 - Useful for critical operations
 
-**When to use:** Operations that must happen (e.g., escalate to human)
+**When to use:** Producing one specific schema-shaped output. A named tool constrains response shape; it does not make an irreversible action safe. High-risk actions still require a permission boundary or `PreToolUse` gate.
 
 ```python
 response = client.messages.create(

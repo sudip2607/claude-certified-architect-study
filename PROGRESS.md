@@ -1,7 +1,7 @@
 # 📊 Claude Certified Architect Exam Progress Dashboard
 
-**Last Updated:** 2026-08-30 18:33:19
-**Repository Commits:** 1 total | 1 in last 7 days
+**Last Updated:** 2026-08-31 20:07:04
+**Repository Commits:** 6 total | 6 in last 7 days
 
 ---
 
@@ -9,51 +9,51 @@
 
 | Metric | Score | Status |
 |--------|-------|--------|
-| **Domain Mastery** | 20.0% | ⚠️  Behind |
+| **Curriculum Published** | 50.8% | 📝 Being built |
 | **Mock Exams** | 0% | ⚠️  Needs work |
 | **Projects Done** | 0/4 | ⏳ In progress |
-| **Overall Readiness** | **8.0%** | |
+| **Overall Readiness** | **0.0%** | |
 
 ---
 
 ## 📚 Domain-by-Domain Progress
 
-### 01 Agentic Architecture (27.0% exam weight)
+### Agentic Architecture & Orchestration (27.0% exam weight)
 
-**Study Progress:** [██░░░░░░░░] 20%
-- Study Materials: 20% complete
+**Study Progress:** [████████░░] 80%
+- Study Materials: 80% complete
 - Exercises Completed: 0
 - Notes Written: 0 pages
 - Flashcards Studied: 0
 
-### 02 Claude Code Config (20.0% exam weight)
+### Tool Design & MCP Integration (18.0% exam weight)
 
-**Study Progress:** [██░░░░░░░░] 20%
-- Study Materials: 20% complete
+**Study Progress:** [████░░░░░░] 40%
+- Study Materials: 40% complete
 - Exercises Completed: 0
 - Notes Written: 0 pages
 - Flashcards Studied: 0
 
-### 03 Prompt Engineering (20.0% exam weight)
+### Claude Code Configuration & Workflows (20.0% exam weight)
 
-**Study Progress:** [██░░░░░░░░] 20%
-- Study Materials: 20% complete
+**Study Progress:** [████░░░░░░] 40%
+- Study Materials: 40% complete
 - Exercises Completed: 0
 - Notes Written: 0 pages
 - Flashcards Studied: 0
 
-### 04 Tool Design Mcp (18.0% exam weight)
+### Prompt Engineering & Structured Output (20.0% exam weight)
 
-**Study Progress:** [██░░░░░░░░] 20%
-- Study Materials: 20% complete
+**Study Progress:** [████░░░░░░] 40%
+- Study Materials: 40% complete
 - Exercises Completed: 0
 - Notes Written: 0 pages
 - Flashcards Studied: 0
 
-### 05 Context Management (15.0% exam weight)
+### Context Management & Reliability (15.0% exam weight)
 
-**Study Progress:** [██░░░░░░░░] 20%
-- Study Materials: 20% complete
+**Study Progress:** [████░░░░░░] 40%
+- Study Materials: 40% complete
 - Exercises Completed: 0
 - Notes Written: 0 pages
 - Flashcards Studied: 0
@@ -76,11 +76,11 @@ No mock exams taken yet. Start with mock-1-50q to establish baseline.
 
 ## ✅ Exam Readiness Checklist
 
-- [ ] 85%+ average across all domains
+- [ ] 80%+ average across all assessed domains
 - [ ] 80%+ on mock exams (minimum 75% in each domain)
 - [ ] 3+ practice exams completed
 - [ ] All 4 hands-on projects complete
-- [ ] Consistent weekly study (3+ commits/week)
+- [x] Consistent weekly study (3+ commits/week)
 - [ ] **85%+ overall readiness score**
 
 ---
@@ -88,7 +88,7 @@ No mock exams taken yet. Start with mock-1-50q to establish baseline.
 ## 🎓 Next Steps
 
 
-### Keep Building (8.0% → Target 70% first)
+### Keep Building (0.0% → Target 70% first)
 
 You're in the foundation phase. Focus on:
 

@@ -1,61 +1,22 @@
-# Domain 3: Prompt Engineering & Structured Output
+# Domain 3: Claude Code Configuration & Workflows
 
-**Exam Weight:** 20% (High Priority)  
-**Status:** 📋 Not Started
+**Canonical tutorial domain:** 20% of the exam. This folder retains its original path for compatibility.
 
-Extract reliable, valid structured data from LLM outputs using prompts, schemas, and validation loops.
+## What You Need To Know
 
----
+- `CLAUDE.md` is durable project memory for commands, conventions, module boundaries, and known gotchas. It can be layered by directory.
+- Project configuration travels with the repository: `.claude/` and `.mcp.json`. Personal configuration lives under `~/.claude/` or `~/.claude.json` and is not committed.
+- `allowedTools`, deny-lists, and hooks are deterministic host-enforced controls; use project scope for team-wide security boundaries.
+- Use `context: fork` to isolate noisy subagent work and return only a summary to the parent context.
+- Headless `-p` invocation, scoped permissions, timeouts, and machine-checkable results make Claude Code usable in CI/CD.
+- Choose the Claude Agent SDK for custom agent products that need loop, tools, permissions, hooks, and subagent infrastructure.
 
 ## Learning Path
 
-### Week 6: Prompt Engineering & Few-Shot Learning
+1. Read [Claude Code Configuration](./01-techniques.md).
+2. Sketch a project `CLAUDE.md`, `.mcp.json`, and `.claude/settings.json` boundary.
+3. Design a read-only PR-review CI command with a timeout and structured result.
 
-**Topics:**
-- Explicit criteria instead of vague "be conservative" language
-- Few-shot examples for ambiguous cases
-- Example diversity (complete, missing, ambiguous, conflicts)
-- Field-level confidence and source provenance
-- Validation feedback and retry loops
+## Recall Check
 
-**Hands-On:** Build document extraction spec
-- Required fields (no nulls)
-- Nullable fields (explicitly null)
-- Enum with "other" + details
-- Confidence + source excerpts
-- 3-4 few-shot examples
-- Validation feedback prompt
-
-### Week 6 (Cont): Tool Use + JSON Schema
-
-**Topics:**
-- JSON Schema for syntactic validity (not semantic correctness)
-- Required vs optional/nullable fields
-- Enums with "unclear" or "other"
-- `tool_choice: "any"` for guaranteed structure
-- Semantic validation AFTER schema validation
-- Retry with specific error feedback
-
-**Hands-On:** Implement invoice extraction
-- Tool-based endpoint
-- JSON Schema enforcement
-- Semantic validation rules
-- Retry loop for errors
-
----
-
-## Critical Insight
-
-> JSON Schema + tool_use prevents **syntax errors**. 
-> It does NOT guarantee **semantic correctness**.
-
-Validation happens in layers:
-1. **Syntax** (Schema) — Valid JSON structure
-2. **Type** (Schema) — Correct field types
-3. **Semantic** (Prompt logic) — Is the extracted data actually correct?
-
----
-
-**Next:** [Read domain-3 study guide](./03-prompt-engineering/)
-
-Progress auto-tracked from commits and exercises.
+Given a shared ticketing server, name its configuration file. Given a personal calendar server, name its configuration file and explain why.

@@ -1,6 +1,22 @@
-# Domain 2: Claude Code Configuration & Workflows
+# Domain 2: Tool Design & MCP Integration
 
-**Exam Weight:** 20% | **Status:** Study materials
+**Exam Weight:** 18% | **Status:** Study materials
+
+> **Tutorial alignment:** This folder retains its legacy name, but it now represents Tool Design & MCP Integration. Treat tool descriptions as routing instructions; use `auto` unless an action is guaranteed; mark empty successful results with `is_error: false`; and scope every agent to only the tools it needs.
+
+## Tutorial Core
+
+| Concept | Exam-ready rule |
+|---|---|
+| Tool description | State what it does, when to use it, parameter format, and return value. |
+| `tool_choice` | `auto` by default; `any` when some action must happen; name a tool to force schema-shaped output. |
+| `is_error` | `false` for valid empty results; `true` only when execution itself failed. |
+| MCP | Host contains one client per server; server exposes tools, resources, and prompts. |
+| Least privilege | Expose only the small task-relevant tool set; tool output is untrusted data. |
+
+## MCP Transport Choice
+
+Use `stdio` for a local subprocess or local filesystem-adjacent tool. Use HTTP-based transport for a remote, centrally shared integration.
 
 ---
 

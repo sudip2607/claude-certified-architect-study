@@ -18,10 +18,12 @@ This is an **automated, hands-on learning system** designed to take you from zer
 | Domain | Weight | Priority |
 |--------|--------|----------|
 | Agentic Architecture & Orchestration | 27% | Highest |
+| Tool Design & MCP Integration | 18% | High |
 | Claude Code Configuration & Workflows | 20% | High |
 | Prompt Engineering & Structured Output | 20% | High |
-| Tool Design & MCP Integration | 18% | High |
 | Context Management & Reliability | 15% | Medium-high |
+
+The existing folders preserve the original workspace paths. Their canonical tutorial mapping is: `01` Agentic Architecture, `02` Tool Design & MCP, `03` Claude Code Configuration, `04` Prompt Engineering, and `05` Context Management.
 
 ## Recommended Timeline
 - **Intensive:** 8 weeks @ 8–10 hours/week
@@ -47,14 +49,14 @@ This is an **automated, hands-on learning system** designed to take you from zer
 │
 ├── /domains/                      # Study materials by domain
 │   ├── 01-agentic-architecture/   # Domain 1: 27% weight
-│   ├── 02-claude-code-config/     # Domain 2: 20% weight
-│   ├── 03-prompt-engineering/     # Domain 3: 20% weight
-│   ├── 04-tool-design-mcp/        # Domain 4: 18% weight
+│   ├── 02-claude-code-config/     # Domain 2: Tool Design & MCP, 18%
+│   ├── 03-prompt-engineering/     # Domain 3: Claude Code Configuration, 20%
+│   ├── 04-tool-design-mcp/        # Domain 4: Prompt Engineering, 20%
 │   └── 05-context-management/     # Domain 5: 15% weight
 │
 ├── /exercises/                    # Hands-on exercises with auto-grading
 │   ├── 01-agentic-loop/
-│   ├── 02-multi-agent-system/
+│   ├── 02-multi-agent-systems/
 │   ├── 03-mcp-tool-design/
 │   └── 04-claude-code-config/
 │

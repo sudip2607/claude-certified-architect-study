@@ -39,7 +39,7 @@ Claude Learning/
 │       │       (Template code in Python & JavaScript)
 │       │       (Success criteria: clear, testable, marked with .completed)
 │       │
-│       ├── 02-multi-agent-system/   (To be created when you start)
+│       ├── 02-multi-agent-systems/  (To be created when you start)
 │       ├── 03-mcp-tool-design/      (To be created when you start)
 │       └── 04-claude-code-config/   (To be created when you start)
 │
@@ -206,10 +206,10 @@ See [READINESS.md](READINESS.md) for the complete checklist.
 | **0** | Baseline mock exam | 1.5 |
 | **1** | Domain 1a: Agentic loop fundamentals | 8-10 |
 | **2** | Domain 1b: Multi-agent systems | 8-10 |
-| **3** | Domain 4: Tool design & MCP | 8-10 |
-| **4** | Domain 2a: CLAUDE.md & configuration | 8-10 |
-| **5** | Domain 2b: Workflows & CI/CD | 8-10 |
-| **6** | Domain 3: Prompt engineering | 8-10 |
+| **3** | Domain 2: Tool design & MCP | 8-10 |
+| **4** | Domain 3a: CLAUDE.md & configuration | 8-10 |
+| **5** | Domain 3b: Workflows & CI/CD | 8-10 |
+| **6** | Domain 4: Prompt engineering | 8-10 |
 | **7** | Domain 5: Context & reliability | 8-10 |
 | **8** | Review & Mock-2-60q | 8-10 |
 

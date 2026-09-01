@@ -1,6 +1,19 @@
-# Domain 3: Prompt Engineering & Validation Loops
+# Domain 3: Claude Code Configuration & Workflows
 
 **Exam Weight:** 20% | **Status:** Study materials
+
+> **Tutorial alignment:** This folder retains its legacy name, but it now represents Claude Code Configuration & Workflows. Keep team settings in the repository, personal settings under `~/.claude/`, and use headless `-p` mode with scoped permissions and a timeout for CI.
+
+## Tutorial Core
+
+| Need | Correct location or mechanism |
+|---|---|
+| Durable project instructions | `CLAUDE.md`, optionally layered by directory |
+| Shared MCP server | Project-root `.mcp.json` |
+| Personal, cross-project MCP server | `~/.claude.json` |
+| Team permission boundary | `.claude/settings.json` with allow/deny rules and hooks |
+| Noisy sub-task | `context: fork`, returning only a summary |
+| Automated CI invocation | `claude -p`, scoped tools, hard timeout, and structured output or exit code |
 
 ---
 
@@ -60,11 +73,11 @@ response = client.messages.create(
     }
 )
 
-# Response ALWAYS valid JSON matching schema
-# No need for parsing/error handling
+# A schema-shaped response still needs business-rule validation.
+# Shape validity does not establish factual or semantic correctness.
 ```
 
-**Why:** Eliminates parsing errors, ensures consistency
+**Why:** Schema constraints improve output shape. They do not remove the need to validate business rules, source grounding, or missing facts.
 
 ### 3. Validation Loop (Check Output)
 

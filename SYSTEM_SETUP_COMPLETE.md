@@ -34,9 +34,9 @@ Your Learning Repository
 │
 ├── 📚 STUDY MATERIALS (5 Domains)
 │   ├── domains/01-agentic-architecture/    (27% exam weight)
-│   ├── domains/02-claude-code-config/      (20% exam weight)
-│   ├── domains/03-prompt-engineering/      (20% exam weight)
-│   ├── domains/04-tool-design-mcp/         (18% exam weight)
+│   ├── domains/02-claude-code-config/      (Domain 2: Tools & MCP, 18%)
+│   ├── domains/03-prompt-engineering/      (Domain 3: Claude Code, 20%)
+│   ├── domains/04-tool-design-mcp/         (Domain 4: Prompt Engineering, 20%)
 │   └── domains/05-context-management/      (15% exam weight)
 │
 │   Each domain includes:
@@ -47,7 +47,7 @@ Your Learning Repository
 │
 ├── 🛠️ HANDS-ON LEARNING
 │   ├── exercises/01-agentic-loop/         (Implement basic agent loop)
-│   ├── exercises/02-multi-agent-system/   (Coordinator + subagents)
+│   ├── exercises/02-multi-agent-systems/  (Coordinator + subagents)
 │   ├── exercises/03-tool-design/          (MCP tool design)
 │   ├── exercises/04-claude-code-config/   (Config & workflows)
 │   └── [More exercises by domain]

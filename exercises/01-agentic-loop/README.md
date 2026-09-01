@@ -12,6 +12,8 @@ Implement a working agentic loop that handles:
 - ✅ Stop reason checking
 - ✅ Context accumulation
 - ✅ Error recovery
+- ✅ Required tool turns using `tool_choice="any"` when the workflow must act
+- ✅ Safe failure handling with structured errors and a loop limit
 
 ## What You'll Build
 
@@ -30,6 +32,9 @@ A customer support agent with **2 tools**:
 - [ ] Correctly checks `stop_reason` field (not parsing prose)
 - [ ] Tool results are appended to context
 - [ ] At least 1 retry scenario works (tool error → recovery)
+- [ ] Tool calls are forced correctly when a tool action is required (`tool_choice="any"`)
+- [ ] Loop includes a maximum turn count to prevent infinite loops
+- [ ] Errors are structured (`isError`, `errorCategory`, `message`) instead of vague strings
 - [ ] Code is documented with step numbers
 
 ## Starter Template
@@ -73,12 +78,21 @@ def run_agent_loop():
     user_input = "I need help with my order. My email is john@example.com"
     messages.append({"role": "user", "content": user_input})
     
+    max_turns = 6
+    turn_count = 0
+
     while True:
+        turn_count += 1
+        if turn_count > max_turns:
+            print("Loop limit reached; exiting safely.")
+            break
+
         # Step 1: Send request to model
         response = client.messages.create(
             model="claude-3-5-sonnet-20241022",
             max_tokens=1024,
             tools=tools,
+            tool_choice="any",
             messages=messages
         )
         
@@ -227,6 +241,8 @@ runAgentLoop();
 - [ ] Each step is labeled (Step 1, Step 2, etc.)
 - [ ] `stop_reason` is checked, not prose parsing
 - [ ] Tool results are correctly appended to messages
+- [ ] When a tool action is required, the agent uses `tool_choice="any"`
+- [ ] Loop has a turn cap and structured error handling
 - [ ] At least 3 test scenarios pass
 - [ ] Commit message: "Exercise 1: Agentic loop fundamentals"
 - [ ] No errors on clean run
@@ -242,6 +258,6 @@ git commit -m "Exercise 1: Agentic loop fundamentals complete"
 
 ---
 
-**Next Exercise:** [02-multi-agent-system](../02-multi-agent-system/)
+**Next Concept:** Multi-agent systems in the domain guide
 
 Progress auto-detected from `.completed` file.

@@ -7,9 +7,9 @@
 ### Domain Mastery
 - [ ] **85%+ average** across all 5 domains (scored via mock exams)
   - [ ] Domain 1 (Agentic Arch): 80%+ minimum (this is 27% of exam)
-  - [ ] Domain 2 (Claude Code): 80%+ 
-  - [ ] Domain 3 (Prompting): 80%+
-  - [ ] Domain 4 (Tool Design): 80%+
+  - [ ] Domain 2 (Tool Design & MCP): 80%+
+  - [ ] Domain 3 (Claude Code Configuration): 80%+
+  - [ ] Domain 4 (Prompt Engineering & Structured Output): 80%+
   - [ ] Domain 5 (Context Mgmt): 80%+
 
 ### Practice Testing
@@ -37,15 +37,15 @@
   - [ ] Why tool-result context is required for subsequent reasoning
   - [ ] Coordinator vs subagent isolation and explicit handoffs
   - [ ] Tool description quality vs routing complexity
-  - [ ] Structured error responses (isError, errorCategory, isRetryable)
+  - [ ] Tool-result semantics: `is_error: false` for valid empty results and `true` for execution failures
   - [ ] `tool_choice: auto` vs `any` vs forced tool
   - [ ] Difference between JSON Schema validation and semantic validation
   - [ ] Why progressive summarization loses critical details
   - [ ] Escalation triggers (explicit human request, ambiguous policy, etc.)
   - [ ] Domain 1: The agentic loop lifecycle (could teach it)
-  - [ ] Domain 2: CLAUDE.md hierarchy and path-glob rules
-  - [ ] Domain 3: Few-shot prompting for ambiguous cases
-  - [ ] Domain 4: MCP tools vs resources
+  - [ ] Domain 2: Tool descriptions, MCP roles, least privilege, and `tool_choice`
+  - [ ] Domain 3: `CLAUDE.md`, project versus user config, `context: fork`, and `-p` CI mode
+  - [ ] Domain 4: Explicit criteria, targeted few-shot examples, and shape versus semantic correctness
   - [ ] Domain 5: Provenance preservation (claim → evidence → source)
 
 ### Error Log & Continuous Improvement
@@ -127,8 +127,8 @@ When you see this scenario...
 | "Multiple customer matches" | Ask for clarifiers; don't guess | Reliability requirement |
 | "Verbose tool output" | Trim + preserve facts separately | Context management |
 | "CI is hanging" | Use `-p` / `--print` | Non-interactive execution |
-| "Need guaranteed structure" | Tool use + JSON Schema | Best approach |
-| "Overnight workload" | Batch API | Cost and latency matter |
+| "Need guaranteed structure" | Force a schema-defined named tool | Guarantees shape, not factual correctness |
+| "Overnight workload" | Batch API | Fits bulk, independent, non-urgent work only |
 
 ---
 

@@ -1,6 +1,19 @@
-# Domain 4: Tool Design & Model Context Protocol
+# Domain 4: Prompt Engineering & Structured Output
 
-**Exam Weight:** 18% | **Status:** Study materials
+**Exam Weight:** 20% | **Status:** Study materials
+
+> **Tutorial alignment:** This folder retains its legacy name, but it now represents Prompt Engineering & Structured Output. An explicit rule is stronger than a vague qualifier, and a tool-forced schema guarantees shape, never factual correctness.
+
+## Tutorial Core
+
+| Scenario | Correct response |
+|---|---|
+| Inconsistent judgment | Replace vague phrasing with explicit, enumerable criteria. |
+| Ambiguous edge cases | Add targeted few-shot examples. |
+| Strict machine-readable output | Force a named schema-defined tool and validate semantics separately. |
+| Fact absent from the source | Improve retrieval or return unknown; do not retry to manufacture data. |
+| Large, stable repeated prompt prefix | Use prompt caching. |
+| Bulk, independent, non-urgent work | Consider Batch API; never use it for live multi-turn interaction. |
 
 ---
 

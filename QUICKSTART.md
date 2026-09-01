@@ -28,10 +28,12 @@ It auto-generates a visual progress report (no manual updates).
 
 ✅ **Exam-Aligned** — Structured by the exact 5 domains tested:
 1. Agentic Architecture (27% of exam)
-2. Claude Code Configuration (20%)
-3. Prompt Engineering (20%)
-4. Tool Design & MCP (18%)
+2. Tool Design & MCP Integration (18%)
+3. Claude Code Configuration & Workflows (20%)
+4. Prompt Engineering & Structured Output (20%)
 5. Context Management (15%)
+
+The original folder names remain in place: `02-claude-code-config` contains Domain 2 material, `03-prompt-engineering` contains Domain 3 material, and `04-tool-design-mcp` contains Domain 4 material.
 
 ---
 
@@ -96,10 +98,10 @@ python3 scripts/progress_tracker.py --dashboard
 | **Week 0** | ✅ You're here! Take mock-1. Read domain 1 intro. |
 | **Week 1** | Study + Exercise: Agentic loop (Domain 1) |
 | **Week 2** | Study + Exercise: Multi-agent systems (Domain 1) |
-| **Week 3** | Study + Exercise: Tool design & MCP (Domain 4) |
-| **Week 4** | Study + Exercise: Claude Code config (Domain 2) |
-| **Week 5** | Study + Exercise: CI/CD & workflows (Domain 2) |
-| **Week 6** | Study + Exercise: Prompt engineering (Domain 3) |
+| **Week 3** | Study + Exercise: Tool design & MCP (Domain 2) |
+| **Week 4** | Study + Exercise: Claude Code configuration (Domain 3) |
+| **Week 5** | Study + Exercise: CI/CD & workflows (Domain 3) |
+| **Week 6** | Study + Exercise: Prompt engineering & structured output (Domain 4) |
 | **Week 7** | Study + Exercise: Context management (Domain 5) |
 | **Week 8** | Mock exams (mock-2-60q), review, readiness check |
 
@@ -115,9 +117,9 @@ python3 scripts/progress_tracker.py --dashboard
 ├── domains/
 │   ├── 01-agentic-architecture/     ← Domain 1 (27% weight)
 │   │   └── START_HERE.md            ← Begin here
-│   ├── 02-claude-code-config/       ← Domain 2
-│   ├── 03-prompt-engineering/       ← Domain 3
-│   ├── 04-tool-design-mcp/          ← Domain 4
+│   ├── 02-claude-code-config/       ← Domain 2: Tool Design & MCP, 18%
+│   ├── 03-prompt-engineering/       ← Domain 3: Claude Code Configuration, 20%
+│   ├── 04-tool-design-mcp/          ← Domain 4: Prompt Engineering, 20%
 │   └── 05-context-management/       ← Domain 5
 │
 ├── exercises/

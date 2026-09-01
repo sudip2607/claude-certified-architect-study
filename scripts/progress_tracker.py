@@ -19,10 +19,17 @@ class ProgressTracker:
         self.repo_root = Path(repo_root)
         self.domains = {
             "01-agentic-architecture": 0.27,
-            "02-claude-code-config": 0.20,
+            "02-claude-code-config": 0.18,
             "03-prompt-engineering": 0.20,
-            "04-tool-design-mcp": 0.18,
+            "04-tool-design-mcp": 0.20,
             "05-context-management": 0.15,
+        }
+        self.domain_labels = {
+            "01-agentic-architecture": "Agentic Architecture & Orchestration",
+            "02-claude-code-config": "Tool Design & MCP Integration",
+            "03-prompt-engineering": "Claude Code Configuration & Workflows",
+            "04-tool-design-mcp": "Prompt Engineering & Structured Output",
+            "05-context-management": "Context Management & Reliability",
         }
         self.total_weight = sum(self.domains.values())
 
@@ -170,12 +177,13 @@ class ProgressTracker:
         mock_results = self.get_mock_exam_results()
         projects = self.get_projects_status()
         
-        # Weighted domain score
-        total_domain_score = 0
+        # Curriculum coverage describes what has been published, not what the
+        # learner has demonstrated. It must never inflate exam readiness.
+        curriculum_score = 0
         for dp in domain_progress:
-            study_score = dp["study_completion"]  # 0-100
+            study_score = dp["study_completion"]
             weight = dp["weight"] / 100
-            total_domain_score += study_score * weight
+            curriculum_score += study_score * weight
         
         # Mock exam score (average of all mocks)
         mock_score = 0
@@ -188,11 +196,7 @@ class ProgressTracker:
         projects_score = (projects_done / projects_total * 100) if projects_total > 0 else 0
         
         # Overall readiness (composite)
-        readiness_score = (
-            total_domain_score * 0.4 +
-            mock_score * 0.4 +
-            projects_score * 0.2
-        )
+        readiness_score = mock_score * 0.7 + projects_score * 0.3
         
         # Determine readiness level
         if readiness_score >= 85 and mock_score >= 80 and projects_done >= 3:
@@ -203,10 +207,11 @@ class ProgressTracker:
             readiness_level = "🔴 EARLY STAGE (Continue studying)"
         
         return {
-            "domain_score": round(total_domain_score, 1),
+            "curriculum_score": round(curriculum_score, 1),
             "mock_exam_score": round(mock_score, 1),
             "projects_score": round(projects_score, 1),
             "overall_readiness": round(readiness_score, 1),
+            "has_learning_evidence": bool(mock_results or projects_done),
             "readiness_level": readiness_level,
             "tests_passed": len(mock_results),
             "projects_completed": projects_done,
@@ -231,7 +236,7 @@ class ProgressTracker:
 
 | Metric | Score | Status |
 |--------|-------|--------|
-| **Domain Mastery** | {readiness['domain_score']}% | {"✅ On track" if readiness['domain_score'] >= 75 else "⚠️  Behind"} |
+| **Curriculum Published** | {readiness['curriculum_score']}% | {"✅ Complete" if readiness['curriculum_score'] >= 100 else "📝 Being built"} |
 | **Mock Exams** | {readiness['mock_exam_score']}% | {"✅ Passing" if readiness['mock_exam_score'] >= 80 else "⚠️  Needs work"} |
 | **Projects Done** | {readiness['projects_completed']}/4 | {"✅ Complete" if readiness['projects_completed'] >= 4 else "⏳ In progress"} |
 | **Overall Readiness** | **{readiness['overall_readiness']}%** | |
@@ -243,7 +248,7 @@ class ProgressTracker:
 """
         
         for dp in domain_progress:
-            domain_name = dp["domain"].replace("-", " ").title()
+            domain_name = self.domain_labels[dp["domain"]]
             weight = dp["weight"]
             completion = dp["study_completion"]
             bar = "█" * (completion // 10) + "░" * (10 - completion // 10)
@@ -292,7 +297,7 @@ class ProgressTracker:
 
 ## ✅ Exam Readiness Checklist
 
-- [{'x' if readiness['domain_score'] >= 85 else ' '}] 85%+ average across all domains
+- [{'x' if readiness['mock_exam_score'] >= 80 else ' '}] 80%+ average across all assessed domains
 - [{'x' if readiness['mock_exam_score'] >= 80 else ' '}] 80%+ on mock exams (minimum 75% in each domain)
 - [{'x' if readiness['tests_passed'] >= 3 else ' '}] 3+ practice exams completed
 - [{'x' if readiness['projects_completed'] >= 4 else ' '}] All 4 hands-on projects complete

@@ -26,6 +26,8 @@ Start with → [1-agentic-loop-fundamentals.md](./01-agentic-loop-fundamentals.m
 **Hands-On:**
 - Implement a 2-tool agent in your language of choice
 - Test 3 scenarios: success, retryable error, non-retryable error
+- Use `tool_choice="any"` when the turn must take an action
+- Add structured error responses and a turn cap
 - Flashcards: 15 cards on loop mechanics
 
 **Success Metric:** 
@@ -94,9 +96,11 @@ tool_choice: "tool_x"   → Model MUST call specific tool (forced)
 ```
 
 **When to use each:**
-- `auto`: General reasoning (model decides)
-- `any`: In an agentic loop (need deterministic forward progress)
-- `forced`: Critical operations (e.g., escalate_to_human ONLY)
+- `auto`: Best when a plain-text response or clarifying question may be appropriate.
+- `any`: Use when some tool action is structurally required, but the specific tool depends on input.
+- `forced`: One named tool for schema-shaped output; it does not replace a deterministic gate for critical actions.
+
+> For exercise work in this course, prefer `tool_choice="any"` on tool-required turns and include a turn limit plus structured error payloads.
 
 ---
 
@@ -108,7 +112,7 @@ tool_choice: "tool_x"   → Model MUST call specific tool (forced)
 | [2-multi-agent-systems.md](./02-multi-agent-systems.md) | Study | 2 | 📋 |
 | [decision-trees.md](./decision-trees.md) | Reference | 0.5 | 📋 |
 | Exercises → `/exercises/01-agentic-loop/` | Hands-On | 3 | 📋 |
-| Exercises → `/exercises/02-multi-agent-system/` | Hands-On | 3 | 📋 |
+| Exercises → `/exercises/02-multi-agent-systems/` | Hands-On | 3 | 📋 |
 | Flashcards → `/flashcards/domain-1-cards.json` | Drill | 1 | 📋 |
 | Mock Domain Drills | Practice | 2 | 📋 |
 
@@ -122,8 +126,8 @@ tool_choice: "tool_x"   → Model MUST call specific tool (forced)
 2. **Q: You receive tool output but never use it. What happens?**
    A: Model lacks context for next step. It can't reason about the result. This breaks the loop.
 
-3. **Q: When is `tool_choice: "auto"` insufficient for agents?**
-   A: Model might respond with text instead of calling tools. For deterministic loops, use `"any"`.
+3. **Q: When is `tool_choice: "any"` appropriate?**
+   A: When the turn must call some tool. Use `"auto"` when a clarifying or text response may be correct.
 
 4. **Q: A subagent needs parent context. How do you pass it?**
    A: Explicitly include relevant parent findings in the subagent task prompt. Don't assume inheritance.
@@ -144,8 +148,8 @@ tool_choice: "tool_x"   → Model MUST call specific tool (forced)
 ❌ **Mistake 3:** "Subagents automatically have access to parent findings"
 ✅ **Correct:** Explicit context passing required
 
-❌ **Mistake 4:** "Use `tool_choice: "auto"` in production agents"
-✅ **Correct:** Use `"any"` for deterministic loops; `"auto"` for general reasoning
+❌ **Mistake 4:** "Use `tool_choice: "any"` for every production-agent turn"
+✅ **Correct:** Use `"auto"` by default; reserve `"any"` for turns that must take an action
 
 ❌ **Mistake 5:** "Return vague errors from tools; the model will figure it out"
 ✅ **Correct:** Structured error responses (isError, errorCategory, isRetryable) are essential

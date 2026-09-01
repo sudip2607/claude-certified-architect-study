@@ -1,9 +1,9 @@
-# Domain 4: Tool Design & MCP Integration
+# Domain 4: Prompt Engineering & Structured Output
 
-**Exam Weight:** 18% (High Priority)  
+**Exam Weight:** 20% (High Priority)  
 **Status:** 📋 Not Started
 
-Design MCP tools with clear descriptions, proper scoping, and structured error responses.
+**Folder note:** This legacy folder name is retained for compatibility. The tutorial content here covers explicit criteria, few-shot examples for ambiguous cases, tool-forced structured output, validation limits, prompt caching, and Batch API trade-offs.
 
 ---
 

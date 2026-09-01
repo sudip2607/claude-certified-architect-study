@@ -555,7 +555,7 @@ A: Structured error with: error flag, error_category, message, isRetryable, sugg
 
 ## Next: Exercise
 
-📂 **[/exercises/02-multi-agent-system/README.md](../../exercises/02-multi-agent-system/README.md)**
+📂 **[/exercises/02-multi-agent-systems/README.md](../../exercises/02-multi-agent-systems/README.md)**
 
 Build a research workflow:
 - Coordinator: Breaks down research question

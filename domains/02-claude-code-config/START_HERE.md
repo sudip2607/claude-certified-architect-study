@@ -1,59 +1,13 @@
-# Domain 2: Claude Code Configuration & Workflows
+# Domain 2: Tool Design & MCP Integration
 
-**Exam Weight:** 20% (High Priority)  
-**Status:** 📋 Not Started
+**Exam weight:** 18%. The folder's legacy name is retained for compatibility.
 
-Configuration-driven productivity. Master CLAUDE.md, rules, skills, and CI/CD workflows.
+## Core Rules
 
----
+- Tool and parameter descriptions are routing instructions: explain purpose, use conditions, input format, and returned data.
+- Use `tool_choice: auto` by default; use `any` only when an action is required; force a named tool for schema-shaped output.
+- Use `is_error: false` for valid empty results and `true` only for a failed execution.
+- MCP consists of a host, a client per server, and a server exposing tools, resources, or prompts.
+- Use `stdio` for local processes, HTTP-based transport for shared or remote servers, and least-privilege tool scopes everywhere.
 
-## Learning Path
-
-### Week 4: CLAUDE.md, Rules & Configuration
-
-**Topics:**
-- `CLAUDE.md` hierarchy (user, project, directory level)
-- `@import` for modularity
-- `.claude/rules/` with path-glob YAML frontmatter
-- Slash commands (project vs personal)
-- Skills with `context: fork`, allowed-tools, argument-hint
-
-**Hands-On:** Create `.claude/` structure with:
-- Root CLAUDE.md with universal standards
-- Test rule using `**/*.test.tsx`
-- API rule scoped to API paths
-- `/review` slash command
-- Codebase-analysis skill (non-destructive, fork context)
-
-### Week 5: Plan Mode, Iteration & CI/CD
-
-**Topics:**
-- Plan mode for large/ambiguous changes
-- Direct execution for focused work
-- `-p` / `--print` for non-interactive CI
-- `--output-format json` and `--json-schema`
-- Independent reviewer sessions
-
-**Hands-On:** Design a PR review pipeline
-- Non-interactive execution
-- Schema-constrained JSON output
-- Prevent duplicate findings on reruns
-
----
-
-## Quick Reference
-
-| Need | Choose | Why |
-|------|--------|-----|
-| Shared team rule across many files | `.claude/rules/` + path glob | Version-controlled, DRY |
-| Personal experiment | `~/.claude/CLAUDE.md` | User-level, doesn't affect team |
-| Large structural change | Plan mode | Explore options before commit |
-| Known, focused bug fix | Direct execution | No planning overhead |
-| CI workflow (non-blocking) | Batch API | Cost-effective overnight |
-| Pre-merge checks (blocking) | Sync API | Must block merge if fails |
-
----
-
-**Next:** [Read domain-2 study guide](./02-claude-code-config/)
-
-Progress auto-tracked from commits to this folder.
+Read [Tool Fundamentals](./01-claude-md-config.md), then draft a well-described `lookup_order` tool and explain the difference between MCP tools, resources, and prompts.
