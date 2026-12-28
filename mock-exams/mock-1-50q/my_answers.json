@@ -1,13 +1,13 @@
 {
-  "exam_name": "mock-1-50q",
+  "exam_name": "mock-1-starter",
   "instruction": "Complete this file with your answers. Use question number as key.",
   "example_single_select": "\"1\": \"B\"",
   "example_multiple_select": "\"4\": [\"A\", \"C\"]",
   "notes": [
     "Single-select: answer is a string (\"A\", \"B\", \"C\", \"D\")",
     "Multiple-select: answer is an array ([\"A\", \"C\"])",
-    "Questions are numbered 1-50 in order",
-    "After answering all 50, run: python3 ../../scripts/score_mock_exam.py my_answers.json answer_key.json mock-1-50q"
+    "Questions are numbered 1-5 in order",
+    "After answering all 5, run: python3 ../../scripts/score_mock_exam.py my_answers.json answer_key.json mock-1-starter"
   ],
   "your_answers": {
     "1": "",

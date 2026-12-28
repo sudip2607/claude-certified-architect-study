@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 import subprocess
 
+from curriculum import CURRICULUM, DOMAINS
+
 
 class ProgressTracker:
     def __init__(self, repo_root: str = "."):
@@ -32,6 +34,21 @@ class ProgressTracker:
             "05-context-management": "Context Management & Reliability",
         }
         self.total_weight = sum(self.domains.values())
+
+    def get_learning_progress(self) -> Dict:
+        progress_file = self.repo_root / ".study-progress.json"
+        if not progress_file.exists():
+            return {"completed_objectives": []}
+        try:
+            progress = json.loads(progress_file.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {"completed_objectives": []}
+        if not isinstance(progress, dict):
+            return {"completed_objectives": []}
+        completed = progress.get("completed_objectives", [])
+        return {
+            "completed_objectives": completed if isinstance(completed, list) else [],
+        }
 
     def get_repository_stats(self) -> Dict:
         """Get git repository statistics."""
@@ -74,9 +91,17 @@ class ProgressTracker:
                 "flashcards_studied": 0,
             }
         
-        # Count study files
-        md_files = list(domain_path.glob("**/*.md"))
-        study_completion = min(100, len(md_files) * 20)  # Max 100%
+        domain_id = next(
+            entry["id"] for entry in DOMAINS if entry["directory"] == domain
+        )
+        domain_objectives = [
+            objective for objective in CURRICULUM if objective["domain"] == domain_id
+        ]
+        completed = set(self.get_learning_progress()["completed_objectives"])
+        completed_count = sum(
+            1 for objective in domain_objectives if objective["id"] in completed
+        )
+        study_completion = round(completed_count / len(domain_objectives) * 100, 1)
         
         # Count completed exercises
         exercises_path = self.repo_root / "exercises"
@@ -110,6 +135,8 @@ class ProgressTracker:
             "notes_pages": notes_pages,
             "flashcards_studied": flashcards_studied,
             "weight": self.domains[domain] * 100,
+            "objectives_complete": completed_count,
+            "objectives_total": len(domain_objectives),
         }
 
     def get_mock_exam_results(self) -> List[Dict]:
@@ -195,8 +222,10 @@ class ProgressTracker:
         projects_total = len(projects)
         projects_score = (projects_done / projects_total * 100) if projects_total > 0 else 0
         
-        # Overall readiness (composite)
-        readiness_score = mock_score * 0.7 + projects_score * 0.3
+        objective_score = curriculum_score
+        # Objectives are demonstrated study evidence, mocks measure retention and
+        # application, and projects measure practical implementation.
+        readiness_score = objective_score * 0.3 + mock_score * 0.55 + projects_score * 0.15
         
         # Determine readiness level
         if readiness_score >= 85 and mock_score >= 80 and projects_done >= 3:
@@ -211,7 +240,9 @@ class ProgressTracker:
             "mock_exam_score": round(mock_score, 1),
             "projects_score": round(projects_score, 1),
             "overall_readiness": round(readiness_score, 1),
-            "has_learning_evidence": bool(mock_results or projects_done),
+            "has_learning_evidence": bool(
+                mock_results or projects_done or objective_score > 0
+            ),
             "readiness_level": readiness_level,
             "tests_passed": len(mock_results),
             "projects_completed": projects_done,

@@ -1,9 +1,11 @@
-# Mock Exam 1: Foundation Assessment (50 Questions)
+# Mock Exam 1: Five-Question Starter Assessment
 
-**Purpose:** Establish baseline across all 5 domains  
-**Time Limit:** 90 minutes (1.8 min per question)  
-**Format:** Scenario-based multiple choice and multiple response  
-**Passing Score:** 72%+ (36/50 correct)
+**Purpose:** Check the core concepts before beginning the full study plan
+**Time Limit:** 15 minutes (3 minutes per question)
+**Format:** One question from each exam domain, including one multiple-select item
+**Passing Score:** 80%+ (4/5 correct)
+
+> This starter assessment is not a 50-question full mock. Complete it as an early diagnostic, then use full 60-question mocks later in the study plan.
 
 ---
 
@@ -13,7 +15,7 @@
 2. **Answer:** Record your answers in `my_answers.json` (template provided)
 3. **Score:** Run the scoring script:
    ```bash
-   python3 ../../scripts/score_mock_exam.py my_answers.json answer_key.json mock-1-50q
+   python3 ../../scripts/score_mock_exam.py my_answers.json answer_key.json mock-1-starter
    ```
 4. **Review:** Check `REPORT.md` for breakdown
 
@@ -31,7 +33,7 @@
 
 ## Files in This Directory
 
-- `questions.json` — All 50 questions with scenarios
+- `questions.json` — Five starter questions with scenarios
 - `answer_key.json` — Correct answers (use after exam)
 - `my_answers.json` — **Your answers** (template)
 - `REPORT.md` — Auto-generated after scoring
@@ -46,8 +48,8 @@
   "1": "B",
   "2": ["A", "C"],
   "3": "D",
-  ...
-  "50": "A"
+  "4": ["A", "C"],
+  "5": "B"
 }
 ```
 
@@ -62,20 +64,20 @@
 
 | Domain | # Questions | Weight |
 |--------|-------------|--------|
-| Agentic Architecture | 14 | 27% |
-| Claude Code Config | 10 | 20% |
-| Prompt Engineering | 10 | 20% |
-| Tool Design & MCP | 9 | 18% |
-| Context Management | 7 | 15% |
-| **Total** | **50** | **100%** |
+| Agentic Architecture | 2 | 40% |
+| Tool Design & MCP | 1 | 20% |
+| Claude Code Config | 1 | 20% |
+| Prompt Engineering | 1 | 20% |
+| Context Management | 0 | 0% |
+| **Total** | **5** | **100%** |
 
 ---
 
 ## After Scoring
 
-- **36+ correct (72%+):** On track; move to study phase
-- **30-35 correct (60-71%):** Review weak domain; re-read study guide
-- **< 30 correct (< 60%):** Start from domain 1 basics; no worries, baseline is normal
+- **5/5:** Good diagnostic result; confirm each explanation without relying on luck
+- **4/5:** On track; review the missed objective before advancing
+- **0–3/5:** Start with Domain 1's `00-start-from-zero.md`; this is an expected baseline
 
 ---
 

@@ -1,0 +1,27 @@
+[
+  {
+    "question_number": 1,
+    "domain": "01",
+    "correct_answer": "B"
+  },
+  {
+    "question_number": 2,
+    "domain": "01",
+    "correct_answer": "B"
+  },
+  {
+    "question_number": 3,
+    "domain": "02",
+    "correct_answer": "B"
+  },
+  {
+    "question_number": 4,
+    "domain": "04",
+    "correct_answers": ["A", "C"]
+  },
+  {
+    "question_number": 5,
+    "domain": "03",
+    "correct_answer": "B"
+  }
+]

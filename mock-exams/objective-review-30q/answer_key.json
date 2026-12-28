@@ -1,0 +1,212 @@
+[
+  {
+    "question_number": 1,
+    "domain": "01",
+    "objective": "1.1",
+    "correct_answer": "B",
+    "explanation": "tool_use means execute requested tools, preserve history, and continue; end_turn ends the loop."
+  },
+  {
+    "question_number": 2,
+    "domain": "01",
+    "objective": "1.2",
+    "correct_answer": "B",
+    "explanation": "A successful specialist cannot compensate for work it was never assigned."
+  },
+  {
+    "question_number": 3,
+    "domain": "01",
+    "objective": "1.3",
+    "correct_answer": "D",
+    "explanation": "Subagent context is isolated, so required facts and provenance must be passed explicitly."
+  },
+  {
+    "question_number": 4,
+    "domain": "01",
+    "objective": "1.4",
+    "correct_answer": "D",
+    "explanation": "A deterministic prerequisite prevents the action; prompting remains probabilistic."
+  },
+  {
+    "question_number": 5,
+    "domain": "01",
+    "objective": "1.5",
+    "correct_answer": "A",
+    "explanation": "A PostToolUse hook consistently transforms heterogeneous tool results."
+  },
+  {
+    "question_number": 6,
+    "domain": "01",
+    "objective": "1.6",
+    "correct_answer": "A",
+    "explanation": "Known, sequential review stages fit chaining; open-ended investigation fits adaptive decomposition."
+  },
+  {
+    "question_number": 7,
+    "domain": "01",
+    "objective": "1.7",
+    "correct_answer": "D",
+    "explanation": "Changed files can invalidate prior exploration, so state changes and stale evidence explicitly."
+  },
+  {
+    "question_number": 8,
+    "domain": "02",
+    "objective": "2.1",
+    "correct_answer": "D",
+    "explanation": "Tool descriptions are the primary tool-selection interface and should remove overlap first."
+  },
+  {
+    "question_number": 9,
+    "domain": "02",
+    "objective": "2.2",
+    "correct_answer": "C",
+    "explanation": "A structured non-retryable business error enables explanation or escalation without wasted retries."
+  },
+  {
+    "question_number": 10,
+    "domain": "02",
+    "objective": "2.3",
+    "correct_answer": "B",
+    "explanation": "A scoped cross-role tool handles the common need without over-privileging the specialist."
+  },
+  {
+    "question_number": 11,
+    "domain": "02",
+    "objective": "2.4",
+    "correct_answer": "A",
+    "explanation": "Project scope is version controlled and shared; user scope is personal."
+  },
+  {
+    "question_number": 12,
+    "domain": "02",
+    "objective": "2.5",
+    "correct_answer": "D",
+    "explanation": "Grep searches file contents; Glob searches paths."
+  },
+  {
+    "question_number": 13,
+    "domain": "03",
+    "objective": "3.1",
+    "correct_answer": "A",
+    "explanation": "User-level files are not distributed through repository version control."
+  },
+  {
+    "question_number": 14,
+    "domain": "03",
+    "objective": "3.2",
+    "correct_answer": "D",
+    "explanation": "context: fork runs the skill in isolated sub-agent context."
+  },
+  {
+    "question_number": 15,
+    "domain": "03",
+    "objective": "3.3",
+    "correct_answer": "C",
+    "explanation": "A glob-scoped rule applies by file type regardless of location."
+  },
+  {
+    "question_number": 16,
+    "domain": "03",
+    "objective": "3.4",
+    "correct_answer": "B",
+    "explanation": "Architectural, multi-file tradeoffs justify planning before implementation."
+  },
+  {
+    "question_number": 17,
+    "domain": "03",
+    "objective": "3.5",
+    "correct_answer": "A",
+    "explanation": "Examples make the intended transformation observable and reduce ambiguity."
+  },
+  {
+    "question_number": 18,
+    "domain": "03",
+    "objective": "3.6",
+    "correct_answer": "D",
+    "explanation": "Print mode processes the prompt and exits instead of waiting for interactive input."
+  },
+  {
+    "question_number": 19,
+    "domain": "04",
+    "objective": "4.1",
+    "correct_answer": "D",
+    "explanation": "Specific report/skip categories outperform vague confidence qualifiers."
+  },
+  {
+    "question_number": 20,
+    "domain": "04",
+    "objective": "4.2",
+    "correct_answer": "B",
+    "explanation": "Few-shot examples demonstrate ambiguous cases and exact output conventions."
+  },
+  {
+    "question_number": 21,
+    "domain": "04",
+    "objective": "4.3",
+    "correct_answer": "B",
+    "explanation": "Schemas enforce shape; separate validation must check meaning, totals, and source grounding."
+  },
+  {
+    "question_number": 22,
+    "domain": "04",
+    "objective": "4.4",
+    "correct_answer": "A",
+    "explanation": "Specific feedback directs correction; the original source anchors it."
+  },
+  {
+    "question_number": 23,
+    "domain": "04",
+    "objective": "4.5",
+    "correct_answer": "D",
+    "explanation": "Batch is suitable for independent, latency-tolerant work, not blocking workflows."
+  },
+  {
+    "question_number": 24,
+    "domain": "04",
+    "objective": "4.6",
+    "correct_answer": "C",
+    "explanation": "Focused passes reduce attention dilution and an integration pass checks cross-file flow."
+  },
+  {
+    "question_number": 25,
+    "domain": "05",
+    "objective": "5.1",
+    "correct_answer": "B",
+    "explanation": "Critical transactional facts should be retained separately from lossy summaries."
+  },
+  {
+    "question_number": 26,
+    "domain": "05",
+    "objective": "5.2",
+    "correct_answer": "A",
+    "explanation": "An explicit human request is a direct escalation trigger."
+  },
+  {
+    "question_number": 27,
+    "domain": "05",
+    "objective": "5.3",
+    "correct_answer": "D",
+    "explanation": "Structured context enables the coordinator to retry differently, use partials, or annotate gaps."
+  },
+  {
+    "question_number": 28,
+    "domain": "05",
+    "objective": "5.4",
+    "correct_answer": "C",
+    "explanation": "A manifest lets the coordinator restore and re-inject agent state."
+  },
+  {
+    "question_number": 29,
+    "domain": "05",
+    "objective": "5.5",
+    "correct_answer": "B",
+    "explanation": "Segmented accuracy exposes subgroup failures hidden by aggregate metrics."
+  },
+  {
+    "question_number": 30,
+    "domain": "05",
+    "objective": "5.6",
+    "correct_answer": "A",
+    "explanation": "Conflicts should remain visible with temporal and methodological context."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "question_number": 1,
+    "domain": "01",
+    "objective": "1.4",
+    "correct_answer": "C",
+    "explanation": "A deterministic prerequisite prevents the action; prompting remains probabilistic."
+  },
+  {
+    "question_number": 2,
+    "domain": "02",
+    "objective": "2.1",
+    "correct_answer": "B",
+    "explanation": "Tool descriptions are the primary tool-selection interface and should remove overlap first."
+  },
+  {
+    "question_number": 3,
+    "domain": "05",
+    "objective": "5.2",
+    "correct_answer": "B",
+    "explanation": "An explicit human request is a direct escalation trigger."
+  },
+  {
+    "question_number": 4,
+    "domain": "03",
+    "objective": "3.2",
+    "correct_answer": "A",
+    "explanation": "context: fork runs the skill in isolated sub-agent context."
+  },
+  {
+    "question_number": 5,
+    "domain": "03",
+    "objective": "3.4",
+    "correct_answer": "A",
+    "explanation": "Architectural, multi-file tradeoffs justify planning before implementation."
+  },
+  {
+    "question_number": 6,
+    "domain": "03",
+    "objective": "3.3",
+    "correct_answer": "A",
+    "explanation": "A glob-scoped rule applies by file type regardless of location."
+  },
+  {
+    "question_number": 7,
+    "domain": "01",
+    "objective": "1.2",
+    "correct_answer": "C",
+    "explanation": "A successful specialist cannot compensate for work it was never assigned."
+  },
+  {
+    "question_number": 8,
+    "domain": "05",
+    "objective": "5.3",
+    "correct_answer": "B",
+    "explanation": "Structured context enables the coordinator to retry differently, use partials, or annotate gaps."
+  },
+  {
+    "question_number": 9,
+    "domain": "02",
+    "objective": "2.3",
+    "correct_answer": "B",
+    "explanation": "A scoped cross-role tool handles the common need without over-privileging the specialist."
+  },
+  {
+    "question_number": 10,
+    "domain": "03",
+    "objective": "3.6",
+    "correct_answer": "A",
+    "explanation": "Print mode processes the prompt and exits instead of waiting for interactive input."
+  },
+  {
+    "question_number": 11,
+    "domain": "04",
+    "objective": "4.5",
+    "correct_answer": "B",
+    "explanation": "Batch is suitable for independent, latency-tolerant work, not blocking workflows."
+  },
+  {
+    "question_number": 12,
+    "domain": "04",
+    "objective": "4.6",
+    "correct_answer": "B",
+    "explanation": "Focused passes reduce attention dilution and an integration pass checks cross-file flow."
+  }
+]

@@ -1,266 +1,103 @@
 # Domain 4: Prompt Engineering & Structured Output
 
-**Exam Weight:** 20% | **Status:** Study materials
+**Exam weight:** 20%
+**Legacy file name:** The path is retained for compatibility; this lesson covers prompting and structured output, not MCP.
 
-> **Tutorial alignment:** This folder retains its legacy name, but it now represents Prompt Engineering & Structured Output. An explicit rule is stronger than a vague qualifier, and a tool-forced schema guarantees shape, never factual correctness.
+## 1. Replace vague directions with explicit criteria
 
-## Tutorial Core
+Weak:
 
-| Scenario | Correct response |
-|---|---|
-| Inconsistent judgment | Replace vague phrasing with explicit, enumerable criteria. |
-| Ambiguous edge cases | Add targeted few-shot examples. |
-| Strict machine-readable output | Force a named schema-defined tool and validate semantics separately. |
-| Fact absent from the source | Improve retrieval or return unknown; do not retry to manufacture data. |
-| Large, stable repeated prompt prefix | Use prompt caching. |
-| Bulk, independent, non-urgent work | Consider Batch API; never use it for live multi-turn interaction. |
+> Review the code carefully and report only serious issues.
 
----
+Stronger:
 
-## Tool Design Fundamentals
+> Report only reproducible bugs, security vulnerabilities, and cross-file integration failures. Skip local style, naming preferences, and uncertain speculation. For every finding, include file, evidence, impact, and suggested fix.
 
-### 1. Tool Purpose (Think First!)
+Explicit categories reduce false positives more reliably than generic instructions such as “be conservative.”
 
-**Poor tool design:**
-```python
-def do_everything(query: str):
-    """Do everything a user might need"""
-    # Tries to search, analyze, validate, format - all in one
-    # Claude doesn't know which step to use
-```
+## 2. Use focused few-shot examples
 
-**Good tool design:**
-```python
-def search_documents(query: str) -> list:
-    """Search knowledge base for documents matching query."""
-    # Single responsibility
-    # Clear purpose
-    # Clear output format
+Use 2–4 examples when the expected judgment is ambiguous. Each example should show:
 
-def analyze_sentiment(text: str) -> dict:
-    """Analyze sentiment of text."""
-    # Single responsibility
-    # Returns structured data
-```
+- the input;
+- the selected action;
+- why a plausible alternative is wrong;
+- the required output format.
 
-**Rule:** One tool = one job
+Examples should help the model generalize, not merely reproduce one fixed case.
 
-### 2. Tool Description (The Prompt)
+## 3. Enforce a structured shape
 
-```python
-client.messages.create(
-    model="claude-3-5-sonnet-20241022",
-    max_tokens=1024,
-    tools=[{
-        "name": "get_weather",
-        "description": "Get current weather for a location. Returns temperature, conditions, and forecast.",
-        "input_schema": {
-            "type": "object",
-            "properties": {
-                "location": {
-                    "type": "string",
-                    "description": "City name or coordinates (e.g., 'San Francisco' or '37.7749,-122.4194')"
-                },
-                "unit": {
-                    "type": "string",
-                    "enum": ["celsius", "fahrenheit"],
-                    "description": "Temperature unit (default: fahrenheit)"
-                }
-            },
-            "required": ["location"]
-        }
-    }],
-    messages=[{"role": "user", "content": "What's the weather in SF?"}]
-)
-```
+Define a JSON Schema and return data through tool use.
 
-**Best practices:**
-- Description is Claude's "instruction manual" for the tool
-- Be specific about what tool does
-- Field descriptions must be clear
-- Enum values for constrained inputs
-
-### 3. Tool Response Format
-
-```python
-# Tool executes successfully
-tool_result = {
-    "status": "success",
-    "temperature": 72,
-    "conditions": "Sunny",
-    "forecast": ["Sunny", "Partly Cloudy"],
-    "timestamp": "2024-01-15T10:30:00Z"
-}
-
-# Tool executes with error
-tool_result = {
-    "status": "error",
-    "error_code": "location_not_found",
-    "message": "Location 'XYZ123' not found in database",
-    "suggestion": "Try providing a valid city name or coordinates"
-}
-```
-
-**Why structured responses:**
-- Claude can react appropriately to success/failure
-- Clear error messages let Claude suggest fixes
-- Timestamp helps with caching/freshness
-
----
-
-## Model Context Protocol (MCP)
-
-### What is MCP?
-
-MCP = standardized way for Claude to access tools, data, and services.
-
-```
-Claude                  MCP Server
-  │                         │
-  ├─→ "I need weather"  ─→  │
-  │                         ├─ Connects to weather API
-  │                         ├─ Formats response
-  │   ← "72°F, Sunny"  ←───┤
-  │
-  ├─→ "Search docs"    ─→  │
-  │                         ├─ Queries database
-  │   ← Results        ←───┤
-```
-
-### MCP Configuration
-
-```yaml
-# Claude Desktop config (~/.claude/model_context_protocol.json)
+```json
 {
-  "mcpServers": {
-    "weather": {
-      "command": "python",
-      "args": ["./servers/weather_server.py"],
-      "env": {
-        "WEATHER_API_KEY": "..."
-      }
+  "type": "object",
+  "properties": {
+    "invoice_number": { "type": ["string", "null"] },
+    "total": { "type": ["number", "null"] },
+    "category": {
+      "type": "string",
+      "enum": ["invoice", "receipt", "other", "unclear"]
     },
-    "docs": {
-      "command": "node",
-      "args": ["./servers/docs_server.js"]
-    }
-  }
+    "category_detail": { "type": ["string", "null"] }
+  },
+  "required": ["invoice_number", "total", "category"],
+  "additionalProperties": false
 }
 ```
 
-### Common MCP Servers
+Make a field optional or nullable when the source may not contain it. Do not force fabrication merely to satisfy a required field.
 
-| Server | Purpose |
-|--------|---------|
-| filesystem | Read/write files safely |
-| database | Query databases |
-| api-connector | Call REST APIs |
-| search | Full-text search over docs |
-| git | Version control operations |
+## 4. Separate schema validity from semantic validity
 
----
+Strict tool/schema output can prevent invalid JSON syntax, but it cannot prove:
 
-## Tool Output Patterns
+- that a value came from the source;
+- that line items sum to the stated total;
+- that a value belongs in the correct field;
+- that conflicting source values have been reconciled.
 
-### Pattern 1: Success + Error Handling
+Add semantic validation after extraction.
 
-```python
-def process_payment(amount: float, customer_id: str) -> dict:
-    try:
-        # Validate input
-        if amount < 0:
-            return {
-                "status": "error",
-                "error_type": "validation",
-                "message": "Amount cannot be negative",
-                "action": "Use absolute value"
-            }
-        
-        # Process
-        result = charge_customer(customer_id, amount)
-        
-        return {
-            "status": "success",
-            "transaction_id": result.id,
-            "amount": amount,
-            "timestamp": result.timestamp
-        }
-    
-    except PaymentError as e:
-        return {
-            "status": "error",
-            "error_type": "payment_failed",
-            "message": str(e),
-            "action": "Contact payment provider"
-        }
-```
+## 5. Retry with exact feedback
 
-### Pattern 2: Paginated Results
+A useful retry contains:
 
-```python
-def search_documents(query: str, page: int = 1, limit: int = 10) -> dict:
-    results = db.search(query)
-    total = len(results)
-    
-    return {
-        "status": "success",
-        "query": query,
-        "results": results[(page-1)*limit : page*limit],
-        "pagination": {
-            "current_page": page,
-            "total_pages": (total + limit - 1) // limit,
-            "total_results": total
-        }
-    }
-```
+1. the original source;
+2. the failed extraction;
+3. the exact validation error;
+4. a request to correct the output.
 
-**Why:** Prevents huge responses, lets Claude request "next page"
+Retry helps with structural and formatting mistakes. It does not help when the information exists only in a document that was never provided.
 
-### Pattern 3: Async Operations
+## 6. Select the correct batch strategy
 
-```python
-def start_data_export(dataset_id: str) -> dict:
-    """Start async export. Claude can check status later."""
-    
-    job_id = queue_export_job(dataset_id)
-    
-    return {
-        "status": "accepted",
-        "message": "Export queued",
-        "job_id": job_id,
-        "check_status_with": "get_export_status(job_id)"
-    }
+Use the Message Batches API for:
 
-def get_export_status(job_id: str) -> dict:
-    """Check status of async export."""
-    
-    job = get_job(job_id)
-    
-    return {
-        "status": job.status,  # "queued", "running", "complete", "failed"
-        "progress_percent": job.progress,
-        "result_url": job.result_url if job.status == "complete" else None
-    }
-```
+- overnight reports;
+- non-blocking audits;
+- weekly analysis;
+- independent document processing.
 
-**Why:** Large operations don't block Claude
+Do not use it for blocking pre-merge checks. Batch processing can take up to 24 hours, has no guaranteed latency SLA, and cannot run a multi-turn tool loop inside one batch request.
 
----
+Use `custom_id` to match requests and responses and resubmit only failed items.
 
-## Decision Tree: Tool vs Built-in
+## 7. Use independent and multi-pass reviews
 
-```
-Can Claude do this with built-in abilities?
-├─ YES (reading context, reasoning) → No tool needed
-└─ NO (accessing external data) → Need tool
+For generated code, use a fresh review instance without the generator’s reasoning context.
 
-Do you need real-time data?
-├─ NO (static files) → Use claude.dev filesystem
-└─ YES (APIs, DBs) → Use MCP server
-```
+For large reviews:
 
----
+1. run one focused pass per file for local issues;
+2. run a separate integration pass for cross-file data flow.
 
-**Learn More:** Full tool design patterns in START_HERE.md
+This avoids attention dilution better than putting every file into one review pass.
 
-**Next:** Domain 5 study guide
+## Hands-on output
+
+Build one extraction pipeline and one review pipeline:
+
+- extraction: nullable fields, enum fallback, semantic total validation, retry;
+- review: explicit report/skip criteria, structured findings, per-file pass, integration pass.

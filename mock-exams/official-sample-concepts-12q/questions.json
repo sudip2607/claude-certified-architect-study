@@ -1,0 +1,187 @@
+{
+  "exam_name": "official-sample-concepts-12q",
+  "total_questions": 12,
+  "time_limit_minutes": 25,
+  "questions": [
+    {
+      "question_number": 1,
+      "objective": "1.4",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A refund must never run before verified identity. Which control is strongest?",
+      "options": {
+        "A": "A system-prompt reminder",
+        "B": "Three few-shot examples",
+        "C": "A prerequisite hook that blocks the refund call",
+        "D": "A confidence threshold"
+      },
+      "reference": "Official sample concept mapped to Objective 1.4"
+    },
+    {
+      "question_number": 2,
+      "objective": "2.1",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "Two tools both have the description 'Analyze data'. What is the best first correction?",
+      "options": {
+        "A": "Add a routing classifier",
+        "B": "Clarify distinct names, inputs, examples, outputs, and use boundaries",
+        "C": "Give the agent every tool",
+        "D": "Increase max tokens"
+      },
+      "reference": "Official sample concept mapped to Objective 2.1"
+    },
+    {
+      "question_number": 3,
+      "objective": "5.2",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A customer explicitly asks for a human immediately. What should happen?",
+      "options": {
+        "A": "Complete investigation first",
+        "B": "Honor the request immediately",
+        "C": "Run sentiment analysis",
+        "D": "Ask for confidence score"
+      },
+      "reference": "Official sample concept mapped to Objective 5.2"
+    },
+    {
+      "question_number": 4,
+      "objective": "3.2",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A verbose codebase-analysis skill should not pollute the main context. Which frontmatter helps?",
+      "options": {
+        "A": "context: fork",
+        "B": "argument-hint only",
+        "C": "a user-level command",
+        "D": "max_tokens in CLAUDE.md"
+      },
+      "reference": "Official sample concept mapped to Objective 3.2"
+    },
+    {
+      "question_number": 5,
+      "objective": "3.4",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A 45-file framework migration has several valid approaches. What should happen first?",
+      "options": {
+        "A": "Plan-mode exploration and design",
+        "B": "Directly edit the largest file",
+        "C": "Run batch processing",
+        "D": "Force a tool output schema"
+      },
+      "reference": "Official sample concept mapped to Objective 3.4"
+    },
+    {
+      "question_number": 6,
+      "objective": "3.3",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "All test files, wherever located, need one convention. What is most maintainable?",
+      "options": {
+        "A": "One path-specific .claude/rules file using **/*.test.*",
+        "B": "Duplicate CLAUDE.md in every directory",
+        "C": "Rely on prose inference",
+        "D": "A manually invoked skill"
+      },
+      "reference": "Official sample concept mapped to Objective 3.3"
+    },
+    {
+      "question_number": 7,
+      "objective": "1.2",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A coordinator assigns all of a broad research topic to a single visual-arts subtask. What is the root problem?",
+      "options": {
+        "A": "The synthesis agent failed",
+        "B": "Tool latency is excessive",
+        "C": "The coordinator decomposed the scope too narrowly",
+        "D": "The sources were not timestamped"
+      },
+      "reference": "Official sample concept mapped to Objective 1.2"
+    },
+    {
+      "question_number": 8,
+      "objective": "5.3",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A web subagent exhausts retries. What should it send to the coordinator?",
+      "options": {
+        "A": "An empty set marked successful",
+        "B": "Structured failure type, attempted query, partial results, and alternatives",
+        "C": "Only 'unavailable'",
+        "D": "The exception and terminate everything"
+      },
+      "reference": "Official sample concept mapped to Objective 5.3"
+    },
+    {
+      "question_number": 9,
+      "objective": "2.3",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "A synthesis agent needs simple date checks but not full web research. What is best?",
+      "options": {
+        "A": "Give it every research tool",
+        "B": "Give a narrow verify_fact tool and route deeper research to the coordinator",
+        "C": "Remove all tools",
+        "D": "Always force a search tool"
+      },
+      "reference": "Official sample concept mapped to Objective 2.3"
+    },
+    {
+      "question_number": 10,
+      "objective": "3.6",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "Claude Code hangs in CI waiting for input. Which command property is required?",
+      "options": {
+        "A": "-p / --print non-interactive mode",
+        "B": "Interactive slash commands",
+        "C": "A batch flag",
+        "D": "A browser session"
+      },
+      "reference": "Official sample concept mapped to Objective 3.6"
+    },
+    {
+      "question_number": 11,
+      "objective": "4.5",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "Which workload fits Message Batches best?",
+      "options": {
+        "A": "Blocking pre-merge checks",
+        "B": "An overnight technical-debt report",
+        "C": "Interactive multi-turn tool execution",
+        "D": "A live customer refund"
+      },
+      "reference": "Official sample concept mapped to Objective 4.5"
+    },
+    {
+      "question_number": 12,
+      "objective": "4.6",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate. This item practices the concept demonstrated by the official guide's sample questions.",
+      "question": "How should a 14-file generated pull request be reviewed?",
+      "options": {
+        "A": "One pass containing all files",
+        "B": "Per-file local passes plus a separate cross-file integration pass",
+        "C": "Only increase model size",
+        "D": "Ask the generating session to self-approve"
+      },
+      "reference": "Official sample concept mapped to Objective 4.6"
+    }
+  ]
+}

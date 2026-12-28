@@ -1,7 +1,7 @@
 {
-  "exam_name": "mock-1-50q",
-  "total_questions": 50,
-  "time_limit_minutes": 90,
+  "exam_name": "mock-1-starter",
+  "total_questions": 5,
+  "time_limit_minutes": 15,
   "questions": [
     {
       "question_number": 1,
@@ -37,7 +37,7 @@
     },
     {
       "question_number": 3,
-      "domain": "04",
+      "domain": "02",
       "type": "single-select",
       "question": "You're designing MCP tools for a support agent. A tool description is vague: 'Process customer request'. Why is this problematic?",
       "options": {
@@ -52,7 +52,7 @@
     },
     {
       "question_number": 4,
-      "domain": "03",
+      "domain": "04",
       "type": "multiple-select",
       "question": "You're extracting structured data from documents. When does JSON Schema provide sufficient validation?",
       "scenario": "Building a document extraction pipeline with JSON Schema enforcement.",
@@ -68,7 +68,7 @@
     },
     {
       "question_number": 5,
-      "domain": "02",
+      "domain": "03",
       "type": "single-select",
       "question": "A team convention states: 'All API endpoints must follow /api/v1/resource/:id pattern.' Where should this rule be enforced?",
       "options": {

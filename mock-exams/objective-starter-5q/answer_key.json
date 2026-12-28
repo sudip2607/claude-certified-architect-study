@@ -1,0 +1,37 @@
+[
+  {
+    "question_number": 1,
+    "domain": "01",
+    "objective": "1.1",
+    "correct_answer": "B",
+    "explanation": "tool_use means execute requested tools, preserve history, and continue; end_turn ends the loop."
+  },
+  {
+    "question_number": 2,
+    "domain": "02",
+    "objective": "2.1",
+    "correct_answer": "B",
+    "explanation": "Tool descriptions are the primary tool-selection interface and should remove overlap first."
+  },
+  {
+    "question_number": 3,
+    "domain": "03",
+    "objective": "3.1",
+    "correct_answer": "A",
+    "explanation": "User-level files are not distributed through repository version control."
+  },
+  {
+    "question_number": 4,
+    "domain": "04",
+    "objective": "4.1",
+    "correct_answer": "B",
+    "explanation": "Specific report/skip categories outperform vague confidence qualifiers."
+  },
+  {
+    "question_number": 5,
+    "domain": "05",
+    "objective": "5.1",
+    "correct_answer": "B",
+    "explanation": "Critical transactional facts should be retained separately from lossy summaries."
+  }
+]

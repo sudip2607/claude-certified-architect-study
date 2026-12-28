@@ -1,0 +1,82 @@
+{
+  "exam_name": "objective-starter-5q",
+  "total_questions": 5,
+  "time_limit_minutes": 10,
+  "questions": [
+    {
+      "question_number": 1,
+      "objective": "1.1",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A tool request returns with stop_reason 'tool_use'. What should the application do?",
+      "options": {
+        "A": "Return the text block to the user",
+        "B": "Execute each tool and append matching tool results",
+        "C": "Parse prose for a completion phrase",
+        "D": "Start a new request with an empty history"
+      },
+      "reference": "v1.2 Objective 1.1"
+    },
+    {
+      "question_number": 2,
+      "objective": "2.1",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "Two tools both have the description 'Analyze data'. What is the best first correction?",
+      "options": {
+        "A": "Add a routing classifier",
+        "B": "Clarify distinct names, inputs, examples, outputs, and use boundaries",
+        "C": "Give the agent every tool",
+        "D": "Increase max tokens"
+      },
+      "reference": "v1.2 Objective 2.1"
+    },
+    {
+      "question_number": 3,
+      "objective": "3.1",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A teammate does not receive a convention stored in ~/.claude/CLAUDE.md. Why?",
+      "options": {
+        "A": "User-level guidance is personal and unshared",
+        "B": "CLAUDE.md never loads",
+        "C": "The team has no MCP server",
+        "D": "Directory rules always override it"
+      },
+      "reference": "v1.2 Objective 3.1"
+    },
+    {
+      "question_number": 4,
+      "objective": "4.1",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Which prompt best reduces false positives in a code review?",
+      "options": {
+        "A": "Be conservative",
+        "B": "Report reproducible bugs and security flaws; skip style and local patterns",
+        "C": "Only report high-confidence findings",
+        "D": "Review everything"
+      },
+      "reference": "v1.2 Objective 4.1"
+    },
+    {
+      "question_number": 5,
+      "objective": "5.1",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "What protects exact dates and amounts during a long conversation?",
+      "options": {
+        "A": "Only progressive summaries",
+        "B": "A persistent structured case-facts block outside summarized history",
+        "C": "Delete all tool output",
+        "D": "Move them to prose endings"
+      },
+      "reference": "v1.2 Objective 5.1"
+    }
+  ]
+}

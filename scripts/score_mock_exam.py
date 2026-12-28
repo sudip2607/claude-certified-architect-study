@@ -13,9 +13,9 @@ class MockExamScorer:
     def __init__(self):
         self.domains = {
             "01": "Agentic Architecture & Orchestration",
-            "02": "Claude Code Configuration & Workflows",
-            "03": "Prompt Engineering & Structured Output",
-            "04": "Tool Design & MCP Integration",
+            "02": "Tool Design & MCP Integration",
+            "03": "Claude Code Configuration & Workflows",
+            "04": "Prompt Engineering & Structured Output",
             "05": "Context Management & Reliability",
         }
     
@@ -24,27 +24,39 @@ class MockExamScorer:
         
         with open(answers_file) as f:
             user_answers = json.load(f)
+        if "your_answers" in user_answers:
+            user_answers = user_answers["your_answers"]
         
         with open(answer_key_file) as f:
             answer_key = json.load(f)
         
         total_correct = 0
         by_domain = {}
+        by_objective = {}
+        missed_objectives = []
         
         for question in answer_key:
             q_num = question["question_number"]
             domain = question["domain"]
-            correct_answer = question["correct_answer"]
+            objective = question.get("objective")
+            correct_answer = question.get("correct_answer", question.get("correct_answers"))
             user_answer = user_answers.get(str(q_num))
             
             if domain not in by_domain:
                 by_domain[domain] = {"correct": 0, "total": 0}
             
             by_domain[domain]["total"] += 1
+            if objective:
+                by_objective.setdefault(objective, {"correct": 0, "total": 0})
+                by_objective[objective]["total"] += 1
             
             if user_answer == correct_answer:
                 total_correct += 1
                 by_domain[domain]["correct"] += 1
+                if objective:
+                    by_objective[objective]["correct"] += 1
+            elif objective:
+                missed_objectives.append(objective)
         
         total_questions = len(answer_key)
         percentage = (total_correct / total_questions * 100) if total_questions > 0 else 0
@@ -69,6 +81,8 @@ class MockExamScorer:
             "percentage": round(percentage, 1),
             "scaled_score": scaled_score,
             "by_domain": domain_scores,
+            "by_objective": by_objective,
+            "missed_objectives": sorted(set(missed_objectives)),
             "passing": scaled_score >= 720,
         }
     

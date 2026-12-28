@@ -1,64 +1,38 @@
 # Domain 4: Prompt Engineering & Structured Output
 
-**Exam Weight:** 20% (High Priority)  
-**Status:** 📋 Not Started
+**Exam weight:** 20%
+**Folder note:** The legacy directory name is retained for compatibility. Its canonical topic is Prompt Engineering & Structured Output.
 
-**Folder note:** This legacy folder name is retained for compatibility. The tutorial content here covers explicit criteria, few-shot examples for ambiguous cases, tool-forced structured output, validation limits, prompt caching, and Batch API trade-offs.
+## Learning path
 
----
+1. Read [Prompt Engineering & Structured Output](./01-tool-fundamentals.md).
+2. Replace vague directions with explicit report/skip criteria.
+3. Add 2–4 few-shot examples for ambiguous cases.
+4. Build a forced JSON Schema tool with optional and nullable fields.
+5. Add semantic validation and a retry containing the exact validation error.
+6. Decide when synchronous and batch processing are appropriate.
+7. Compare a single-pass review with per-file plus integration review passes.
 
-## Learning Path
+## Hands-on output
 
-### Week 3: MCP Tools & Effective Design
+Build one extraction prompt with:
 
-**Topics:**
-- MCP tools vs resources
-- Tool descriptions as primary driver of selection
-- Scope tools narrowly by agent role
-- Overlapping names & vague descriptions cause misrouting
-- Error response design: isError, errorCategory, isRetryable, alternatives
+- a JSON Schema;
+- one required field;
+- one nullable field;
+- an `other` enum plus detail field;
+- one line-item total validation;
+- one retry example containing the failed result and validation error.
 
-**Hands-On:** Design 4 customer-support tools
-- `get_customer` — Identify and verify
-- `lookup_order` — Retrieve order by ID
-- `process_refund` — Verify-then-refund only
-- `escalate_to_human` — Structured handoff
+Run the document in two formats and verify that the output shape remains stable.
 
-For each tool, write:
-- Clear inputs/outputs
-- Example user requests
-- "Use when" and "Do NOT use when" boundaries
-- Error response examples
+## Critical distinctions
 
-Create confusing test prompts; refine descriptions until routing is unambiguous.
+| Question | Correct rule |
+|---|---|
+| Does strict schema validation prove factual accuracy? | No. It guarantees shape, not semantic correctness. |
+| What if required information is absent from the source? | Return unknown/null; retrying the same source cannot create the missing fact. |
+| When are few-shot examples strongest? | For ambiguous judgments and exact output-format consistency. |
+| When is batch processing appropriate? | For latency-tolerant, non-blocking, independent work. |
 
-### Week 3 (Cont): MCP Configuration
-
-**Topics:**
-- `.mcp.json` project-level config
-- `~/.claude.json` user-level config
-- Environment-variable credential expansion
-- Tool choice modes (auto, any, forced)
-
-**Hands-On:** Set up MCP server configuration
-- Project-level `.mcp.json`
-- Tool boundary testing
-- Error categorization
-- Retry logic
-
----
-
-## Critical Distinction
-
-| Concept | Meaning | Example |
-|---------|---------|---------|
-| **Tool** | Performs an action; returns result | `process_refund` |
-| **Resource** | Provides data; read-only catalog | `customer_database` |
-| **Tool description quality** | Directly impacts tool selection accuracy | Vague → wrong tool; Clear → right tool |
-| **Error response** | Structured failure info for agent recovery | `isError: true, errorCategory: "validation", isRetryable: false` |
-
----
-
-**Next:** [Read domain-4 study guide](./04-tool-design-mcp/)
-
-Progress auto-tracked from exercises and project implementations.
+Progress is tracked from completed exercises and project implementations.

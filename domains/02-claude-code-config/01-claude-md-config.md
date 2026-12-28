@@ -1,144 +1,140 @@
 # Domain 2: Tool Design & MCP Integration
 
-**Exam Weight:** 18% | **Status:** Study materials
+**Exam weight:** 18%
+**Legacy file name:** The path is retained for compatibility; this lesson covers tools and MCP, not `CLAUDE.md`.
 
-> **Tutorial alignment:** This folder retains its legacy name, but it now represents Tool Design & MCP Integration. Treat tool descriptions as routing instructions; use `auto` unless an action is guaranteed; mark empty successful results with `is_error: false`; and scope every agent to only the tools it needs.
+## 1. Design tools so Claude selects correctly
 
-## Tutorial Core
+A useful tool definition states:
 
-| Concept | Exam-ready rule |
+- its single responsibility;
+- when to use it;
+- when not to use it;
+- input formats and examples;
+- output shape;
+- edge cases.
+
+Example:
+
+```json
+{
+  "name": "lookup_order",
+  "description": "Retrieve an order by its exact order ID. Use for order status, line items, amounts, and delivery details. Do not use names or email addresses to identify a customer.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Exact order ID such as ORD-12345"
+      }
+    },
+    "required": ["order_id"]
+  }
+}
+```
+
+If two tools overlap, improve the names and descriptions first. Add routing infrastructure only if clear interfaces still fail.
+
+## 2. Scope tools by role
+
+Give each agent only the tools relevant to its role.
+
+| Agent | Appropriate tools |
 |---|---|
-| Tool description | State what it does, when to use it, parameter format, and return value. |
-| `tool_choice` | `auto` by default; `any` when some action must happen; name a tool to force schema-shaped output. |
-| `is_error` | `false` for valid empty results; `true` only when execution itself failed. |
-| MCP | Host contains one client per server; server exposes tools, resources, and prompts. |
-| Least privilege | Expose only the small task-relevant tool set; tool output is untrusted data. |
+| Search agent | Web search and URL fetch |
+| Document agent | Read and document extraction |
+| Synthesis agent | Structured fact-verification tool, if needed |
+| Support agent | Customer/order lookup and approved actions |
 
-## MCP Transport Choice
+A synthesis agent should not receive every web and administrative tool. A broad tool set reduces selection reliability.
 
-Use `stdio` for a local subprocess or local filesystem-adjacent tool. Use HTTP-based transport for a remote, centrally shared integration.
+## 3. Choose `tool_choice` deliberately
 
----
+| Configuration | Meaning | Use |
+|---|---|---|
+| `auto` | Claude may answer without a tool | Normal conversation and optional tools |
+| `any` | Claude must call one available tool | A tool result is required, but several schemas are valid |
+| Named/forced tool | Claude must call this exact tool | A required extraction schema or mandated first step |
 
-## Essential Concepts
+For a required sequence, forcing one tool is not a complete ordering guarantee. Application code or a hook must enforce subsequent prerequisites.
 
-### CLAUDE.md Hierarchy
+## 4. Return recoverable errors
 
-Three levels of configuration:
+MCP tool execution errors should use `isError: true` and actionable details.
 
-```
-~/.claude/CLAUDE.md          ← User level (personal, all workspaces)
-    ↑
-project/CLAUDE.md            ← Project level (team, version-controlled)
-    ↑
-project/.claude/rules/       ← Directory level (specific rules)
-```
-
-**Rule:** More specific level overrides less specific.
-
-**Key difference:**
-- **User config** (~/.claude/): Personal preferences, experiments
-- **Project config** (project/): Team standards, version-controlled, committed to git
-
-### CLAUDE.md Example
-
-```yaml
-# Project level: version-controlled
-commands:
-  /review: "Review code for issues"
-  /test: "Run test suite"
-
-rules:
-  - path: "src/api/**"
-    instructions: "Follow REST /api/v1/resource/:id pattern"
-    
-  - path: "**/*.test.ts"
-    instructions: "Tests must have descriptive names and cover edge cases"
-
-skills:
-  codebase-analysis:
-    allowed-tools: ["read", "grep", "grep"]
-    context: fork  # Don't pollute main context
+```json
+{
+  "isError": true,
+  "errorCategory": "transient",
+  "isRetryable": true,
+  "attemptedAction": "lookup_order",
+  "message": "Order service timed out",
+  "partialResults": []
+}
 ```
 
-### Path-Glob Rules
+Distinguish:
 
-Use glob patterns to apply rules to matching files:
+| Outcome | Meaning | Action |
+|---|---|---|
+| Transient error | Temporary timeout/service failure | Retry locally |
+| Validation error | Invalid input | Correct parameters; usually do not retry unchanged |
+| Permission error | Caller cannot access the action | Escalate or request permission |
+| Business error | Valid request rejected by policy | Explain or escalate; do not retry |
+| Valid empty result | Query succeeded and found nothing | Report no match; do not label as an error |
 
-```yaml
-rules:
-  - path: "src/api/**"      # Matches: src/api/*, src/api/v1/*, etc.
-    instructions: "..."
-  
-  - path: "**/*.test.ts"    # Matches: test.ts in any folder
-    instructions: "..."
-  
-  - path: "*.md"            # Matches: README.md, etc. in root only
-    instructions: "..."
+## 5. Understand MCP
+
+MCP standardizes access to:
+
+- **tools:** actions a model can request;
+- **resources:** readable context or catalogs;
+- **prompts:** reusable workflows.
+
+Use a resource for a catalog of available issues, documents, or schemas when the agent should discover what exists without repeatedly calling action tools.
+
+## 6. Configure MCP in Claude Code
+
+- Project/shared server: project-root `.mcp.json`
+- Personal/experimental server: `~/.claude.json`
+- Credentials: environment-variable expansion, not committed secrets
+
+Example shape:
+
+```json
+{
+  "mcpServers": {
+    "company-api": {
+      "command": "node",
+      "args": ["./servers/company-api.js"],
+      "env": {
+        "API_TOKEN": "${COMPANY_API_TOKEN}"
+      }
+    }
+  }
+}
 ```
 
-### Skills with context: fork
+Configured MCP tools are discovered when the client connects and can be available alongside one another.
 
-When a skill doesn't need main context:
+## 7. Choose built-in tools correctly
 
-```yaml
-skills:
-  analysis-tool:
-    context: fork            # Fresh context, doesn't pollute main
-    allowed-tools:
-      - read
-      - grep
-      - glob
-    instructions: "Do analysis without affecting main context"
-```
+| Tool | Use for |
+|---|---|
+| Grep | Search file contents |
+| Glob | Find paths by filename or extension pattern |
+| Read | Load file content |
+| Edit | Make a targeted replacement with a unique anchor |
+| Write | Create or replace a complete file |
+| Bash | Execute commands or tests |
 
-**Why:** Keeps main conversation clean, focused.
+## Hands-on output
 
----
+Create four tools:
 
-## Quick Reference: When to Use What
+1. `get_customer`
+2. `lookup_order`
+3. `process_refund`
+4. `escalate_to_human`
 
-| Need | Where | Why |
-|------|-------|-----|
-| Personal slash command | ~/.claude/commands/ | Personal only |
-| Team command | project/.claude/commands/ | Shared, in git |
-| API style rule | project/.claude/rules/api.md | Version-controlled |
-| Test naming rule | project/.claude/rules/testing.md | Enforced for team |
-| Non-blocking analysis skill | project/.claude/skills/ | Fork context |
-
----
-
-## Plan Mode vs Direct Execution
-
-| Situation | Use |
-|-----------|-----|
-| "Refactor large codebase" | Plan mode (explore options first) |
-| "Fix bug in file X" | Direct execution (targeted, known change) |
-| "Migrate to new framework" | Plan mode (needs strategy) |
-| "Update function signature" | Direct execution (single change) |
-
----
-
-## CI/CD Integration
-
-### Non-interactive Execution
-```bash
-claude code --run myfile.py -p  # -p = print mode (non-blocking)
-```
-
-### JSON Schema Output
-```bash
-claude code --run checker.py --output-format json --json-schema "{...}"
-```
-
-### Batch API for Overnight Work
-```bash
-# Cost-effective for non-blocking analysis
-claude messages batch submit --file requests.jsonl
-```
-
----
-
-**Learn More:** Read full Domain 2 materials in START_HERE.md
-
-**Next:** Domain 3 study guide
+For each, define purpose, boundaries, input schema, output shape, and error examples. Then test ten ambiguous prompts and record which tool was selected.

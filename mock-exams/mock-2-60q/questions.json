@@ -1,0 +1,907 @@
+{
+  "exam_name": "mock-2-60q",
+  "total_questions": 60,
+  "time_limit_minutes": 120,
+  "questions": [
+    {
+      "question_number": 1,
+      "objective": "1.1",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A tool request returns with stop_reason 'tool_use'. What should the application do?",
+      "options": {
+        "A": "Return the text block to the user",
+        "B": "Execute each tool and append matching tool results",
+        "C": "Parse prose for a completion phrase",
+        "D": "Start a new request with an empty history"
+      },
+      "reference": "v1.2 Objective 1.1"
+    },
+    {
+      "question_number": 2,
+      "objective": "1.1",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A tool request returns with stop_reason 'tool_use'. What should the application do? Choose the option that best reflects the v1.2 agent loop termination rule.",
+      "options": {
+        "A": "Return the text block to the user",
+        "B": "Execute each tool and append matching tool results",
+        "C": "Parse prose for a completion phrase",
+        "D": "Start a new request with an empty history"
+      },
+      "reference": "v1.2 Objective 1.1"
+    },
+    {
+      "question_number": 3,
+      "objective": "1.2",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A coordinator assigns all of a broad research topic to a single visual-arts subtask. What is the root problem?",
+      "options": {
+        "A": "The synthesis agent failed",
+        "B": "Tool latency is excessive",
+        "C": "The coordinator decomposed the scope too narrowly",
+        "D": "The sources were not timestamped"
+      },
+      "reference": "v1.2 Objective 1.2"
+    },
+    {
+      "question_number": 4,
+      "objective": "1.2",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A coordinator assigns all of a broad research topic to a single visual-arts subtask. What is the root problem? Choose the option that best reflects the v1.2 coordinator decomposition rule.",
+      "options": {
+        "A": "Tool latency is excessive",
+        "B": "The coordinator decomposed the scope too narrowly",
+        "C": "The sources were not timestamped",
+        "D": "The synthesis agent failed"
+      },
+      "reference": "v1.2 Objective 1.2"
+    },
+    {
+      "question_number": 5,
+      "objective": "1.3",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "How should prior search findings reach a synthesis subagent?",
+      "options": {
+        "A": "Assume automatic parent-memory inheritance",
+        "B": "Include findings and source metadata explicitly in its task prompt",
+        "C": "Ask it to repeat all searches",
+        "D": "Use only a conversational summary"
+      },
+      "reference": "v1.2 Objective 1.3"
+    },
+    {
+      "question_number": 6,
+      "objective": "1.3",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "How should prior search findings reach a synthesis subagent? Choose the option that best reflects the v1.2 subagent handoff rule.",
+      "options": {
+        "A": "Ask it to repeat all searches",
+        "B": "Use only a conversational summary",
+        "C": "Assume automatic parent-memory inheritance",
+        "D": "Include findings and source metadata explicitly in its task prompt"
+      },
+      "reference": "v1.2 Objective 1.3"
+    },
+    {
+      "question_number": 7,
+      "objective": "1.4",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A refund must never run before verified identity. Which control is strongest?",
+      "options": {
+        "A": "A system-prompt reminder",
+        "B": "Three few-shot examples",
+        "C": "A prerequisite hook that blocks the refund call",
+        "D": "A confidence threshold"
+      },
+      "reference": "v1.2 Objective 1.4"
+    },
+    {
+      "question_number": 8,
+      "objective": "1.4",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A refund must never run before verified identity. Which control is strongest? Choose the option that best reflects the v1.2 deterministic prerequisites rule.",
+      "options": {
+        "A": "A confidence threshold",
+        "B": "A system-prompt reminder",
+        "C": "Three few-shot examples",
+        "D": "A prerequisite hook that blocks the refund call"
+      },
+      "reference": "v1.2 Objective 1.4"
+    },
+    {
+      "question_number": 9,
+      "objective": "1.5",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "Different MCP tools return Unix, ISO, and status-code values. What should normalize them?",
+      "options": {
+        "A": "A PostToolUse hook before model processing",
+        "B": "A longer user prompt",
+        "C": "A batch job",
+        "D": "A larger context window"
+      },
+      "reference": "v1.2 Objective 1.5"
+    },
+    {
+      "question_number": 10,
+      "objective": "1.5",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "Different MCP tools return Unix, ISO, and status-code values. What should normalize them? Choose the option that best reflects the v1.2 tool interception rule.",
+      "options": {
+        "A": "A PostToolUse hook before model processing",
+        "B": "A longer user prompt",
+        "C": "A batch job",
+        "D": "A larger context window"
+      },
+      "reference": "v1.2 Objective 1.5"
+    },
+    {
+      "question_number": 11,
+      "objective": "1.6",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "Which review task best fits predictable prompt chaining?",
+      "options": {
+        "A": "Explore an unknown system and invent subtasks as evidence appears",
+        "B": "Analyze each file, then run a cross-file integration pass",
+        "C": "Choose any random investigation route",
+        "D": "Retry the same full review forever"
+      },
+      "reference": "v1.2 Objective 1.6"
+    },
+    {
+      "question_number": 12,
+      "objective": "1.6",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "Which review task best fits predictable prompt chaining? Choose the option that best reflects the v1.2 task decomposition rule.",
+      "options": {
+        "A": "Analyze each file, then run a cross-file integration pass",
+        "B": "Choose any random investigation route",
+        "C": "Retry the same full review forever",
+        "D": "Explore an unknown system and invent subtasks as evidence appears"
+      },
+      "reference": "v1.2 Objective 1.6"
+    },
+    {
+      "question_number": 13,
+      "objective": "1.7",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A resumed session depends on tool results for code that changed yesterday. What is safest?",
+      "options": {
+        "A": "Trust the old results",
+        "B": "Start fresh or inject a structured summary and request targeted re-analysis",
+        "C": "Fork without stating file changes",
+        "D": "Compact only the first paragraph"
+      },
+      "reference": "v1.2 Objective 1.7"
+    },
+    {
+      "question_number": 14,
+      "objective": "1.7",
+      "domain": "01",
+      "type": "single-select",
+      "scenario": "You are building an agentic support or research workflow and must choose an architecture that remains reliable.",
+      "question": "A resumed session depends on tool results for code that changed yesterday. What is safest? Choose the option that best reflects the v1.2 session strategy rule.",
+      "options": {
+        "A": "Fork without stating file changes",
+        "B": "Compact only the first paragraph",
+        "C": "Trust the old results",
+        "D": "Start fresh or inject a structured summary and request targeted re-analysis"
+      },
+      "reference": "v1.2 Objective 1.7"
+    },
+    {
+      "question_number": 15,
+      "objective": "2.1",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "Two tools both have the description 'Analyze data'. What is the best first correction?",
+      "options": {
+        "A": "Add a routing classifier",
+        "B": "Clarify distinct names, inputs, examples, outputs, and use boundaries",
+        "C": "Give the agent every tool",
+        "D": "Increase max tokens"
+      },
+      "reference": "v1.2 Objective 2.1"
+    },
+    {
+      "question_number": 16,
+      "objective": "2.1",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "Two tools both have the description 'Analyze data'. What is the best first correction? Choose the option that best reflects the v1.2 tool boundaries rule.",
+      "options": {
+        "A": "Give the agent every tool",
+        "B": "Increase max tokens",
+        "C": "Add a routing classifier",
+        "D": "Clarify distinct names, inputs, examples, outputs, and use boundaries"
+      },
+      "reference": "v1.2 Objective 2.1"
+    },
+    {
+      "question_number": 17,
+      "objective": "2.2",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "An MCP business policy rejects a refund. How should the tool report it?",
+      "options": {
+        "A": "Generic failure and retry indefinitely",
+        "B": "isError with non-retryable category and customer-friendly explanation",
+        "C": "Empty result marked successful",
+        "D": "Terminate the coordinator"
+      },
+      "reference": "v1.2 Objective 2.2"
+    },
+    {
+      "question_number": 18,
+      "objective": "2.2",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "An MCP business policy rejects a refund. How should the tool report it? Choose the option that best reflects the v1.2 mcp error shape rule.",
+      "options": {
+        "A": "Terminate the coordinator",
+        "B": "Generic failure and retry indefinitely",
+        "C": "isError with non-retryable category and customer-friendly explanation",
+        "D": "Empty result marked successful"
+      },
+      "reference": "v1.2 Objective 2.2"
+    },
+    {
+      "question_number": 19,
+      "objective": "2.3",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "A synthesis agent needs simple date checks but not full web research. What is best?",
+      "options": {
+        "A": "Give it every research tool",
+        "B": "Give a narrow verify_fact tool and route deeper research to the coordinator",
+        "C": "Remove all tools",
+        "D": "Always force a search tool"
+      },
+      "reference": "v1.2 Objective 2.3"
+    },
+    {
+      "question_number": 20,
+      "objective": "2.3",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "A synthesis agent needs simple date checks but not full web research. What is best? Choose the option that best reflects the v1.2 tool distribution rule.",
+      "options": {
+        "A": "Give it every research tool",
+        "B": "Give a narrow verify_fact tool and route deeper research to the coordinator",
+        "C": "Remove all tools",
+        "D": "Always force a search tool"
+      },
+      "reference": "v1.2 Objective 2.3"
+    },
+    {
+      "question_number": 21,
+      "objective": "2.4",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "A Jira MCP server must be shared with the whole team. Where should it be configured?",
+      "options": {
+        "A": "Only in ~/.claude.json on one laptop",
+        "B": "Project-scoped .mcp.json with an environment-expanded credential",
+        "C": "Inside generated output",
+        "D": "In a prompt comment"
+      },
+      "reference": "v1.2 Objective 2.4"
+    },
+    {
+      "question_number": 22,
+      "objective": "2.4",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "A Jira MCP server must be shared with the whole team. Where should it be configured? Choose the option that best reflects the v1.2 mcp scope rule.",
+      "options": {
+        "A": "Project-scoped .mcp.json with an environment-expanded credential",
+        "B": "Inside generated output",
+        "C": "In a prompt comment",
+        "D": "Only in ~/.claude.json on one laptop"
+      },
+      "reference": "v1.2 Objective 2.4"
+    },
+    {
+      "question_number": 23,
+      "objective": "2.5",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "You need every caller of a function across a codebase. Which tool should start the search?",
+      "options": {
+        "A": "Glob for a content symbol",
+        "B": "Grep for function usage",
+        "C": "Edit for a full-codebase scan",
+        "D": "Write for search"
+      },
+      "reference": "v1.2 Objective 2.5"
+    },
+    {
+      "question_number": 24,
+      "objective": "2.5",
+      "domain": "02",
+      "type": "single-select",
+      "scenario": "You are connecting an agent to tools and MCP services and must ensure correct selection and recovery.",
+      "question": "You need every caller of a function across a codebase. Which tool should start the search? Choose the option that best reflects the v1.2 built-in tool choice rule.",
+      "options": {
+        "A": "Edit for a full-codebase scan",
+        "B": "Write for search",
+        "C": "Glob for a content symbol",
+        "D": "Grep for function usage"
+      },
+      "reference": "v1.2 Objective 2.5"
+    },
+    {
+      "question_number": 25,
+      "objective": "3.1",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A teammate does not receive a convention stored in ~/.claude/CLAUDE.md. Why?",
+      "options": {
+        "A": "User-level guidance is personal and unshared",
+        "B": "CLAUDE.md never loads",
+        "C": "The team has no MCP server",
+        "D": "Directory rules always override it"
+      },
+      "reference": "v1.2 Objective 3.1"
+    },
+    {
+      "question_number": 26,
+      "objective": "3.1",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A teammate does not receive a convention stored in ~/.claude/CLAUDE.md. Why? Choose the option that best reflects the v1.2 configuration hierarchy rule.",
+      "options": {
+        "A": "User-level guidance is personal and unshared",
+        "B": "CLAUDE.md never loads",
+        "C": "The team has no MCP server",
+        "D": "Directory rules always override it"
+      },
+      "reference": "v1.2 Objective 3.1"
+    },
+    {
+      "question_number": 27,
+      "objective": "3.2",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A verbose codebase-analysis skill should not pollute the main context. Which frontmatter helps?",
+      "options": {
+        "A": "context: fork",
+        "B": "argument-hint only",
+        "C": "a user-level command",
+        "D": "max_tokens in CLAUDE.md"
+      },
+      "reference": "v1.2 Objective 3.2"
+    },
+    {
+      "question_number": 28,
+      "objective": "3.2",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A verbose codebase-analysis skill should not pollute the main context. Which frontmatter helps? Choose the option that best reflects the v1.2 skill isolation rule.",
+      "options": {
+        "A": "argument-hint only",
+        "B": "a user-level command",
+        "C": "max_tokens in CLAUDE.md",
+        "D": "context: fork"
+      },
+      "reference": "v1.2 Objective 3.2"
+    },
+    {
+      "question_number": 29,
+      "objective": "3.3",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "All test files, wherever located, need one convention. What is most maintainable?",
+      "options": {
+        "A": "One path-specific .claude/rules file using **/*.test.*",
+        "B": "Duplicate CLAUDE.md in every directory",
+        "C": "Rely on prose inference",
+        "D": "A manually invoked skill"
+      },
+      "reference": "v1.2 Objective 3.3"
+    },
+    {
+      "question_number": 30,
+      "objective": "3.3",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "All test files, wherever located, need one convention. What is most maintainable? Choose the option that best reflects the v1.2 path rules rule.",
+      "options": {
+        "A": "Rely on prose inference",
+        "B": "A manually invoked skill",
+        "C": "One path-specific .claude/rules file using **/*.test.*",
+        "D": "Duplicate CLAUDE.md in every directory"
+      },
+      "reference": "v1.2 Objective 3.3"
+    },
+    {
+      "question_number": 31,
+      "objective": "3.4",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A 45-file framework migration has several valid approaches. What should happen first?",
+      "options": {
+        "A": "Plan-mode exploration and design",
+        "B": "Directly edit the largest file",
+        "C": "Run batch processing",
+        "D": "Force a tool output schema"
+      },
+      "reference": "v1.2 Objective 3.4"
+    },
+    {
+      "question_number": 32,
+      "objective": "3.4",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A 45-file framework migration has several valid approaches. What should happen first? Choose the option that best reflects the v1.2 plan mode rule.",
+      "options": {
+        "A": "Force a tool output schema",
+        "B": "Plan-mode exploration and design",
+        "C": "Directly edit the largest file",
+        "D": "Run batch processing"
+      },
+      "reference": "v1.2 Objective 3.4"
+    },
+    {
+      "question_number": 33,
+      "objective": "3.5",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A migration prompt is interpreted inconsistently despite detailed prose. What next step is best?",
+      "options": {
+        "A": "Add 2-3 concrete input/output examples",
+        "B": "Repeat the same paragraph",
+        "C": "Increase context arbitrarily",
+        "D": "Use sentiment analysis"
+      },
+      "reference": "v1.2 Objective 3.5"
+    },
+    {
+      "question_number": 34,
+      "objective": "3.5",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "A migration prompt is interpreted inconsistently despite detailed prose. What next step is best? Choose the option that best reflects the v1.2 concrete examples rule.",
+      "options": {
+        "A": "Add 2-3 concrete input/output examples",
+        "B": "Repeat the same paragraph",
+        "C": "Increase context arbitrarily",
+        "D": "Use sentiment analysis"
+      },
+      "reference": "v1.2 Objective 3.5"
+    },
+    {
+      "question_number": 35,
+      "objective": "3.6",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "Claude Code hangs in CI waiting for input. Which command property is required?",
+      "options": {
+        "A": "-p / --print non-interactive mode",
+        "B": "Interactive slash commands",
+        "C": "A batch flag",
+        "D": "A browser session"
+      },
+      "reference": "v1.2 Objective 3.6"
+    },
+    {
+      "question_number": 36,
+      "objective": "3.6",
+      "domain": "03",
+      "type": "single-select",
+      "scenario": "You are configuring Claude Code for a team repository and an automated development workflow.",
+      "question": "Claude Code hangs in CI waiting for input. Which command property is required? Choose the option that best reflects the v1.2 headless ci rule.",
+      "options": {
+        "A": "Interactive slash commands",
+        "B": "A batch flag",
+        "C": "A browser session",
+        "D": "-p / --print non-interactive mode"
+      },
+      "reference": "v1.2 Objective 3.6"
+    },
+    {
+      "question_number": 37,
+      "objective": "4.1",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Which prompt best reduces false positives in a code review?",
+      "options": {
+        "A": "Be conservative",
+        "B": "Report reproducible bugs and security flaws; skip style and local patterns",
+        "C": "Only report high-confidence findings",
+        "D": "Review everything"
+      },
+      "reference": "v1.2 Objective 4.1"
+    },
+    {
+      "question_number": 38,
+      "objective": "4.1",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Which prompt best reduces false positives in a code review? Choose the option that best reflects the v1.2 review precision rule.",
+      "options": {
+        "A": "Only report high-confidence findings",
+        "B": "Review everything",
+        "C": "Be conservative",
+        "D": "Report reproducible bugs and security flaws; skip style and local patterns"
+      },
+      "reference": "v1.2 Objective 4.1"
+    },
+    {
+      "question_number": 39,
+      "objective": "4.2",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Detailed format rules still fail on ambiguous source layouts. What should be added?",
+      "options": {
+        "A": "2-4 targeted examples showing judgment and desired output",
+        "B": "A larger random document dump",
+        "C": "More model names",
+        "D": "A sentiment score"
+      },
+      "reference": "v1.2 Objective 4.2"
+    },
+    {
+      "question_number": 40,
+      "objective": "4.2",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Detailed format rules still fail on ambiguous source layouts. What should be added? Choose the option that best reflects the v1.2 few-shot examples rule.",
+      "options": {
+        "A": "A sentiment score",
+        "B": "2-4 targeted examples showing judgment and desired output",
+        "C": "A larger random document dump",
+        "D": "More model names"
+      },
+      "reference": "v1.2 Objective 4.2"
+    },
+    {
+      "question_number": 41,
+      "objective": "4.3",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "What does strict tool-use JSON Schema guarantee?",
+      "options": {
+        "A": "Factual correctness",
+        "B": "The output shape and JSON syntax, not semantic truth",
+        "C": "No validation is needed",
+        "D": "Tool execution on the server"
+      },
+      "reference": "v1.2 Objective 4.3"
+    },
+    {
+      "question_number": 42,
+      "objective": "4.3",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "What does strict tool-use JSON Schema guarantee? Choose the option that best reflects the v1.2 structured output rule.",
+      "options": {
+        "A": "Factual correctness",
+        "B": "The output shape and JSON syntax, not semantic truth",
+        "C": "No validation is needed",
+        "D": "Tool execution on the server"
+      },
+      "reference": "v1.2 Objective 4.3"
+    },
+    {
+      "question_number": 43,
+      "objective": "4.4",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "An extraction fails because line items do not sum. What should the retry request include?",
+      "options": {
+        "A": "Only 'try again'",
+        "B": "Original source, failed output, and exact semantic validation error",
+        "C": "A new unrelated document",
+        "D": "No source context"
+      },
+      "reference": "v1.2 Objective 4.4"
+    },
+    {
+      "question_number": 44,
+      "objective": "4.4",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "An extraction fails because line items do not sum. What should the retry request include? Choose the option that best reflects the v1.2 retry feedback rule.",
+      "options": {
+        "A": "Original source, failed output, and exact semantic validation error",
+        "B": "A new unrelated document",
+        "C": "No source context",
+        "D": "Only 'try again'"
+      },
+      "reference": "v1.2 Objective 4.4"
+    },
+    {
+      "question_number": 45,
+      "objective": "4.5",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Which workload fits Message Batches best?",
+      "options": {
+        "A": "Blocking pre-merge checks",
+        "B": "An overnight technical-debt report",
+        "C": "Interactive multi-turn tool execution",
+        "D": "A live customer refund"
+      },
+      "reference": "v1.2 Objective 4.5"
+    },
+    {
+      "question_number": 46,
+      "objective": "4.5",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "Which workload fits Message Batches best? Choose the option that best reflects the v1.2 batch selection rule.",
+      "options": {
+        "A": "Interactive multi-turn tool execution",
+        "B": "A live customer refund",
+        "C": "Blocking pre-merge checks",
+        "D": "An overnight technical-debt report"
+      },
+      "reference": "v1.2 Objective 4.5"
+    },
+    {
+      "question_number": 47,
+      "objective": "4.6",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "How should a 14-file generated pull request be reviewed?",
+      "options": {
+        "A": "One pass containing all files",
+        "B": "Per-file local passes plus a separate cross-file integration pass",
+        "C": "Only increase model size",
+        "D": "Ask the generating session to self-approve"
+      },
+      "reference": "v1.2 Objective 4.6"
+    },
+    {
+      "question_number": 48,
+      "objective": "4.6",
+      "domain": "04",
+      "type": "single-select",
+      "scenario": "You are producing machine-readable extraction or review output that must remain accurate.",
+      "question": "How should a 14-file generated pull request be reviewed? Choose the option that best reflects the v1.2 independent review rule.",
+      "options": {
+        "A": "Ask the generating session to self-approve",
+        "B": "One pass containing all files",
+        "C": "Per-file local passes plus a separate cross-file integration pass",
+        "D": "Only increase model size"
+      },
+      "reference": "v1.2 Objective 4.6"
+    },
+    {
+      "question_number": 49,
+      "objective": "5.1",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "What protects exact dates and amounts during a long conversation?",
+      "options": {
+        "A": "Only progressive summaries",
+        "B": "A persistent structured case-facts block outside summarized history",
+        "C": "Delete all tool output",
+        "D": "Move them to prose endings"
+      },
+      "reference": "v1.2 Objective 5.1"
+    },
+    {
+      "question_number": 50,
+      "objective": "5.1",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "What protects exact dates and amounts during a long conversation? Choose the option that best reflects the v1.2 fact preservation rule.",
+      "options": {
+        "A": "Only progressive summaries",
+        "B": "A persistent structured case-facts block outside summarized history",
+        "C": "Delete all tool output",
+        "D": "Move them to prose endings"
+      },
+      "reference": "v1.2 Objective 5.1"
+    },
+    {
+      "question_number": 51,
+      "objective": "5.2",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "A customer explicitly asks for a human immediately. What should happen?",
+      "options": {
+        "A": "Complete investigation first",
+        "B": "Honor the request immediately",
+        "C": "Run sentiment analysis",
+        "D": "Ask for confidence score"
+      },
+      "reference": "v1.2 Objective 5.2"
+    },
+    {
+      "question_number": 52,
+      "objective": "5.2",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "A customer explicitly asks for a human immediately. What should happen? Choose the option that best reflects the v1.2 escalation trigger rule.",
+      "options": {
+        "A": "Honor the request immediately",
+        "B": "Run sentiment analysis",
+        "C": "Ask for confidence score",
+        "D": "Complete investigation first"
+      },
+      "reference": "v1.2 Objective 5.2"
+    },
+    {
+      "question_number": 53,
+      "objective": "5.3",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "A web subagent exhausts retries. What should it send to the coordinator?",
+      "options": {
+        "A": "An empty set marked successful",
+        "B": "Structured failure type, attempted query, partial results, and alternatives",
+        "C": "Only 'unavailable'",
+        "D": "The exception and terminate everything"
+      },
+      "reference": "v1.2 Objective 5.3"
+    },
+    {
+      "question_number": 54,
+      "objective": "5.3",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "A web subagent exhausts retries. What should it send to the coordinator? Choose the option that best reflects the v1.2 error propagation rule.",
+      "options": {
+        "A": "Only 'unavailable'",
+        "B": "The exception and terminate everything",
+        "C": "An empty set marked successful",
+        "D": "Structured failure type, attempted query, partial results, and alternatives"
+      },
+      "reference": "v1.2 Objective 5.3"
+    },
+    {
+      "question_number": 55,
+      "objective": "5.4",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "A multi-agent run must survive crashes during long exploration. Which design helps most?",
+      "options": {
+        "A": "Rely on model memory",
+        "B": "Export structured state and a coordinator manifest to a known location",
+        "C": "Remove all scratchpads",
+        "D": "Restart from no state"
+      },
+      "reference": "v1.2 Objective 5.4"
+    },
+    {
+      "question_number": 56,
+      "objective": "5.4",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "A multi-agent run must survive crashes during long exploration. Which design helps most? Choose the option that best reflects the v1.2 crash recovery rule.",
+      "options": {
+        "A": "Restart from no state",
+        "B": "Rely on model memory",
+        "C": "Export structured state and a coordinator manifest to a known location",
+        "D": "Remove all scratchpads"
+      },
+      "reference": "v1.2 Objective 5.4"
+    },
+    {
+      "question_number": 57,
+      "objective": "5.5",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "Overall extraction accuracy is 97%, but one document type performs poorly. What should happen before automation?",
+      "options": {
+        "A": "Trust the aggregate score",
+        "B": "Measure by document type and field, then calibrate review routing",
+        "C": "Ignore high-confidence samples",
+        "D": "Require reviewers for all documents forever"
+      },
+      "reference": "v1.2 Objective 5.5"
+    },
+    {
+      "question_number": 58,
+      "objective": "5.5",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "Overall extraction accuracy is 97%, but one document type performs poorly. What should happen before automation? Choose the option that best reflects the v1.2 calibrated review rule.",
+      "options": {
+        "A": "Trust the aggregate score",
+        "B": "Measure by document type and field, then calibrate review routing",
+        "C": "Ignore high-confidence samples",
+        "D": "Require reviewers for all documents forever"
+      },
+      "reference": "v1.2 Objective 5.5"
+    },
+    {
+      "question_number": 59,
+      "objective": "5.6",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "Two credible sources report different statistics. How should synthesis handle them?",
+      "options": {
+        "A": "Pick the larger value",
+        "B": "Preserve both with source attribution, dates, and conflict annotation",
+        "C": "Remove both citations",
+        "D": "Average without explanation"
+      },
+      "reference": "v1.2 Objective 5.6"
+    },
+    {
+      "question_number": 60,
+      "objective": "5.6",
+      "domain": "05",
+      "type": "single-select",
+      "scenario": "You are preserving critical information and reliability across a long or multi-agent workflow.",
+      "question": "Two credible sources report different statistics. How should synthesis handle them? Choose the option that best reflects the v1.2 provenance conflict rule.",
+      "options": {
+        "A": "Preserve both with source attribution, dates, and conflict annotation",
+        "B": "Remove both citations",
+        "C": "Average without explanation",
+        "D": "Pick the larger value"
+      },
+      "reference": "v1.2 Objective 5.6"
+    }
+  ]
+}
